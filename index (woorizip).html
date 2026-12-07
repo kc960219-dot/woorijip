@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우리집 학습실</title>
+<meta name="theme-color" content="#0F766E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="우리집">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAxOTIgMTkyJz48cmVjdCB3aWR0aD0nMTkyJyBoZWlnaHQ9JzE5Micgcng9JzQwJyBmaWxsPScjMEY3NjZFJy8+PHBhdGggZD0nTTQwIDk2IDk2IDQ2bDU2IDUwdjUySDQweicgZmlsbD0nbm9uZScgc3Ryb2tlPScjZmZmJyBzdHJva2Utd2lkdGg9JzEyJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PHJlY3QgeD0nODAnIHk9JzEwOCcgd2lkdGg9JzMyJyBoZWlnaHQ9JzQwJyBmaWxsPScjZmZmJy8+PC9zdmc+">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAxOTIgMTkyJz48cmVjdCB3aWR0aD0nMTkyJyBoZWlnaHQ9JzE5Micgcng9JzQwJyBmaWxsPScjMEY3NjZFJy8+PHBhdGggZD0nTTQwIDk2IDk2IDQ2bDU2IDUwdjUySDQweicgZmlsbD0nbm9uZScgc3Ryb2tlPScjZmZmJyBzdHJva2Utd2lkdGg9JzEyJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PHJlY3QgeD0nODAnIHk9JzEwOCcgd2lkdGg9JzMyJyBoZWlnaHQ9JzQwJyBmaWxsPScjZmZmJy8+PC9zdmc+">
+<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjogIuyasOumrOynkSDtlZnsirXsi6QiLCAic2hvcnRfbmFtZSI6ICLsmrDrpqzsp5EiLCAic3RhcnRfdXJsIjogIi4iLCAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwgImJhY2tncm91bmRfY29sb3IiOiAiI2ZmZmZmZiIsICJ0aGVtZV9jb2xvciI6ICIjMEY3NjZFIiwgImxhbmciOiAia28iLCAiaWNvbnMiOiBbeyJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCNGJXeHVjejBuYUhSMGNEb3ZMM2QzZHk1M015NXZjbWN2TWpBd01DOXpkbWNuSUhacFpYZENiM2c5SnpBZ01DQXhPVElnTVRreUp6NDhjbVZqZENCM2FXUjBhRDBuTVRreUp5Qm9aV2xuYUhROUp6RTVNaWNnY25nOUp6UXdKeUJtYVd4c1BTY2pNRVkzTmpaRkp5OCtQSEJoZEdnZ1pEMG5UVFF3SURrMklEazJJRFEyYkRVMklEVXdkalV5U0RRd2VpY2dabWxzYkQwbmJtOXVaU2NnYzNSeWIydGxQU2NqWm1abUp5QnpkSEp2YTJVdGQybGtkR2c5SnpFeUp5QnpkSEp2YTJVdGJHbHVaV3B2YVc0OUozSnZkVzVrSnk4K1BISmxZM1FnZUQwbk9EQW5JSGs5SnpFd09DY2dkMmxrZEdnOUp6TXlKeUJvWldsbmFIUTlKelF3SnlCbWFXeHNQU2NqWm1abUp5OCtQQzl6ZG1jKyIsICJzaXplcyI6ICIxOTJ4MTkyIiwgInR5cGUiOiAiaW1hZ2Uvc3ZnK3htbCIsICJwdXJwb3NlIjogImFueSJ9XX0=">
+
+<style>
+/* 레이아웃: 한 열 학습 흐름. 위에 진행 표시, 가운데 코치 카드와 시각 자료, 아래에 다음 행동. */
+:root{
+  --bg:#F2F5F7; --card:#FFFFFF; --ink:#14202B; --muted:#5B6B78; --line:#D9E1E7;
+  --accent:#0E6B6B; --accent-ink:#FFFFFF; --accent-soft:#DCEFEE;
+  --warn:#B4571B; --warn-soft:#FBE9DB; --ok:#2B7A3E; --ok-soft:#DFF1E3;
+  --dot-off:#C3CDD5; --fs:17px;
+  --font:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1A22; --card:#17252F; --ink:#E8EEF2; --muted:#9DB0BD; --line:#2A3D4A;
+    --accent:#4FC3BD; --accent-ink:#06201F; --accent-soft:#1B3A3C;
+    --warn:#F0A06A; --warn-soft:#3A2A1E; --ok:#7BD08F; --ok-soft:#1E3526;
+    --dot-off:#3B4E5B; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1A22; --card:#17252F; --ink:#E8EEF2; --muted:#9DB0BD; --line:#2A3D4A;
+  --accent:#4FC3BD; --accent-ink:#06201F; --accent-soft:#1B3A3C;
+  --warn:#F0A06A; --warn-soft:#3A2A1E; --ok:#7BD08F; --ok-soft:#1E3526;
+  --dot-off:#3B4E5B; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:var(--fs);line-height:1.65}
+body{min-height:100%}
+.wrap{max-width:760px;margin:0 auto;padding:12px 16px 120px}
+header.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:8px 0 4px}
+.brand{font-weight:700;font-size:1.05rem;letter-spacing:-0.01em}
+.tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+button{font-family:inherit;font-size:.9rem;cursor:pointer}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;min-height:36px}
+.chip[aria-pressed="true"],.chip.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:6px 0 14px}
+.tab{background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:10px 14px;font-size:.95rem}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:700}
+.crumb{color:var(--muted);font-size:.85rem;margin:2px 0 6px}
+.qtag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:2px 8px;font-size:.8rem;font-weight:500}
+.progress{display:flex;gap:4px;margin:10px 0 14px}
+.progress i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.progress i.done{background:var(--accent)} .progress i.now{background:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:12px 0}
+.coach{display:flex;gap:12px}
+.coach .av{flex:none;width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.coach .say{flex:1;min-width:0}
+.coach .say p{margin:0 0 .6em}
+.coach .say p:last-child{margin-bottom:0}
+h2{font-size:1.2rem;margin:0 0 8px;letter-spacing:-0.01em;text-wrap:balance}
+h3{font-size:1rem;margin:0 0 6px}
+.muted{color:var(--muted);font-size:.85rem}
+.note{background:var(--warn-soft);color:var(--ink);border-left:4px solid var(--warn);border-radius:8px;padding:10px 12px;font-size:.85rem;margin:10px 0}
+.good{background:var(--ok-soft);border-left:4px solid var(--ok);border-radius:8px;padding:10px 12px;margin:10px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:12px 18px;font-size:1rem;font-weight:700;min-height:46px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:500}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.nav .in{max-width:760px;margin:0 auto;display:flex;gap:10px;justify-content:space-between;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;max-width:360px;margin:12px auto}
+.dot{aspect-ratio:1;border-radius:50%;background:var(--dot-off);transition:background .2s,transform .2s}
+.dot.on{background:var(--accent);transform:scale(1.05)}
+.big{font-size:2rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.sl{display:grid;gap:4px;margin:12px 0}
+.sl label{display:flex;justify-content:space-between;font-size:.9rem}
+input[type=range]{width:100%;accent-color:var(--accent);height:32px}
+input[type=number],textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
+textarea{min-height:120px;resize:vertical}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0;font-size:.95rem;line-height:1.5}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--warn);background:var(--warn-soft)}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:var(--card)}
+summary{cursor:pointer;font-weight:500}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.two{grid-template-columns:1fr}}
+.stat{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.stat .k{font-size:.8rem;color:var(--muted)}
+.stat .v{font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums}
+.dcard{border:1px dashed var(--muted);border-radius:10px;padding:12px;font-size:.88rem}
+.dcard dl{display:grid;grid-template-columns:90px 1fr;gap:4px 10px;margin:8px 0 0}
+.dcard dt{color:var(--muted)} .dcard dd{margin:0}
+.badge{display:inline-block;border-radius:6px;padding:1px 8px;font-size:.78rem;font-weight:700}
+.badge.u{background:var(--warn-soft);color:var(--warn)} .badge.ok{background:var(--ok-soft);color:var(--ok)}
+.mod{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.mod:last-child{border-bottom:0}
+.mod .n{width:34px;height:34px;border-radius:8px;background:var(--line);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.mod.now .n{background:var(--accent);color:var(--accent-ink)} .mod.done .n{background:var(--ok);color:var(--accent-ink)}
+.lv{display:flex;gap:3px} .lv b{width:14px;height:8px;border-radius:2px;background:var(--line)} .lv b.f{background:var(--accent)}
+svg text{fill:var(--ink);font-family:var(--font)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* 확장 스타일: 하단 탭, 기록 폼, 로드맵, 토스트 */
+.wrap{padding-bottom:140px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:20}
+.tabbar .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+.tb{background:none;border:0;color:var(--muted);padding:6px 2px;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;font-size:.78rem}
+.tb .ic{font-size:1.25rem;line-height:1}
+.tb[aria-current="page"]{color:var(--accent);font-weight:700;background:var(--accent-soft)}
+.tb .dotb{width:6px;height:6px;border-radius:50%;background:var(--warn);position:absolute;margin-left:18px;margin-top:-2px}
+.sub{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.pill{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:.88rem;min-height:36px}
+.pill[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.lessonrow{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);width:100%;text-align:left;background:none;border-left:0;border-right:0;border-top:0;color:var(--ink);font-size:.95rem}
+.lessonrow:last-child{border-bottom:0}
+.lessonrow .id{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.8rem;min-width:38px}
+.lessonrow .st{font-size:.78rem;border-radius:6px;padding:1px 8px;background:var(--line);color:var(--muted);white-space:nowrap}
+.lessonrow .st.done{background:var(--ok-soft);color:var(--ok)}
+.lessonrow .st.now{background:var(--accent-soft);color:var(--accent)}
+.lessonrow .st.ready{background:var(--accent);color:var(--accent-ink)}
+.lessonrow.el .t::after{content:" · 심화";color:var(--muted);font-size:.78rem}
+.phase{margin:10px 0}
+.phase>summary{font-weight:700;font-size:1rem;padding:4px 0}
+.phase .bar{height:6px;background:var(--line);border-radius:3px;margin:6px 0 4px;overflow:hidden}
+.phase .bar i{display:block;height:100%;background:var(--accent)}
+.timebtn{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.timebtn .pill{padding:10px 16px;font-size:1rem}
+.fld{margin:12px 0}
+.fld>label,.fld>.lab{display:block;font-weight:500;font-size:.92rem;margin-bottom:4px}
+.fld .hint{color:var(--muted);font-size:.8rem;margin:0 0 4px}
+.fld input[type=text],.fld input[type=date],.fld select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px}
+.fld textarea{min-height:80px}
+.li{display:flex;gap:6px;margin:6px 0;align-items:flex-start}
+.li input,.li textarea{flex:1}
+.li .x{flex:none;min-width:40px;min-height:40px}
+.rec{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0}
+.rec .tt{font-weight:700}
+.rec .meta{color:var(--muted);font-size:.82rem;margin-top:2px}
+.badge.study{background:var(--accent-soft);color:var(--accent)}
+.badge.real{background:var(--warn-soft);color:var(--warn)}
+.badge.old{background:var(--warn-soft);color:var(--warn)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 16px;font-size:.9rem;z-index:50;max-width:90%}
+.empty{color:var(--muted);text-align:center;padding:24px 8px;font-size:.92rem}
+.pieces{display:flex;gap:6px;margin:10px 0 14px}
+.pieces button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:10px;padding:8px 4px;font-size:.82rem;min-height:44px}
+.pieces button[aria-current="step"]{border-color:var(--accent);color:var(--ink);background:var(--accent-soft);font-weight:700}
+.pieces button.done{color:var(--ok)}
+.chiprow{display:flex;gap:6px;flex-wrap:wrap}
+.ord{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.ord button{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:12px;font-size:.95rem;min-height:48px}
+.ord button .no{flex:none;width:28px;height:28px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-weight:700;font-size:.82rem}
+.ord button.picked{border-color:var(--accent);background:var(--accent-soft)}
+.ord button.picked .no{background:var(--accent);color:var(--accent-ink)}
+.ord button.bad{border-color:var(--warn);background:var(--warn-soft)}
+.sp{height:8px}
+.terms{border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:.9rem}
+.terms b{color:var(--accent)}
+@media (min-width:700px){.tb{flex-direction:row;justify-content:center;gap:8px}}
+.pill.ok{background:var(--ok-soft);color:var(--ok);border-color:var(--ok)}
+.pill.bad{background:var(--warn-soft);color:var(--warn);border-color:var(--warn)}
+.pill.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><div class="brand">우리집 학습실</div></header>
+  <main id="main"></main>
+</div>
+<div id="bar"></div>
+<script>
+"use strict";
+/* ===== 우리집 학습실 · 코어 =====
+   확장 규칙: 새 메뉴는 W.feature(), 새 레슨은 W.lesson(), 새 기록 유형은 W.recordType(),
+   새 블록은 W.block(), 새 위젯은 W.widget() 으로 등록한다. 코어는 수정하지 않는다. */
+var W = window.W = {features:[],lessons:{},widgets:{},blocks:{},recordTypes:{},route:"learn",cleanups:[],ver:1};
+
+/* ---------- 도우미 ---------- */
+function h(tag,attrs){
+  var e=document.createElement(tag);
+  if(attrs)for(var k in attrs){var v=attrs[k];if(v==null||v===false)continue;
+    if(k==="class")e.className=v;else if(k==="html")e.innerHTML=v;else if(k==="text")e.textContent=v;
+    else if(k.slice(0,2)==="on"&&typeof v==="function")e.addEventListener(k.slice(2),v);
+    else e.setAttribute(k,v===true?"":v)}
+  for(var i=2;i<arguments.length;i++)add(e,arguments[i]);
+  return e}
+function add(e,c){if(c==null||c===false)return;if(Array.isArray(c)){c.forEach(function(x){add(e,x)});return}
+  e.append(c.nodeType?c:document.createTextNode(String(c)))}
+function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function clone(o){return o===undefined?undefined:JSON.parse(JSON.stringify(o))}
+function uid(p){return (p||"r")+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function fmt(n){return Math.round(n).toLocaleString("ko-KR")}
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function daysBetween(a,b){return Math.round((new Date(b)-new Date(a))/864e5)}
+function race(p,ms){return Promise.race([p,new Promise(function(r){setTimeout(function(){r(null)},ms)})])}
+function toast(msg){var t=h("div",{class:"toast",role:"status",text:msg});document.body.append(t);setTimeout(function(){t.remove()},2600)}
+W.h=h;W.esc=esc;W.fmt=fmt;W.toast=toast;W.today=today;W.clone=clone;
+
+/* ---------- 저장소: DB(부부 공유) 우선, 없으면 이 기기 저장 ---------- */
+var ME_DOCS=["progress","answers","log","qbox","prefs"];   // 개인 (본인만 읽음)
+var SH_DOCS=["settings"];                                   // 부부 공유 단일 문서
+var SH_COLS=["records","cards"];                            // 부부 공유 컬렉션(문서 1개 = 항목 1개)
+var store=W.store={
+  mode:"local",uid:null,me:"찬",db:null,ready:false,err:null,
+  mem:{progress:{},answers:{},log:[],qbox:[],prefs:{},settings:{},records:{},cards:{}},
+  subs:[],timers:{},chains:{},
+  on:function(fn){store.subs.push(fn);return function(){store.subs=store.subs.filter(function(x){return x!==fn})}},
+  emit:function(){store.subs.slice().forEach(function(f){try{f()}catch(e){console.error(e)}})},
+  lsGet:function(k){try{var s=localStorage.getItem(k);return s?JSON.parse(s):null}catch(e){return null}},
+  lsSet:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
+  key:function(k,shared){return "woorijip1:"+(shared?"shared:":store.me+":")+k},
+  async init(){
+    var ok=false;
+    try{ok=await store.initDb()}catch(e){console.warn("db 사용 불가",e);ok=false}
+    if(!ok){store.mode="local";store.loadLocal()}
+    store.ready=true;
+  },
+  loadLocal:function(){
+    var meName=store.lsGet("woorijip1:who");if(meName==="찬"||meName==="인선")store.me=meName;
+    ME_DOCS.forEach(function(k){var v=store.lsGet(store.key(k));if(v!=null)store.mem[k]=v});
+    SH_DOCS.concat(SH_COLS).forEach(function(k){var v=store.lsGet(store.key(k,true));if(v!=null)store.mem[k]=v});
+  },
+  async initDb(){
+    if(!(window.claude&&window.claude.use))return false;
+    var pair=await Promise.all([race(window.claude.use("db"),6000),race(window.claude.use("user"),6000)]);
+    var db=pair[0],user=pair[1];if(!db||!user)return false;
+    var id=await race(user.id(),6000);if(!id)return false;
+    store.db=db;store.uid=id;store.mode="db";
+    var base="data/users/"+id;
+    for(var i=0;i<ME_DOCS.length;i++){var k=ME_DOCS[i],s=await db.collection(base).doc(k).get();
+      if(s.exists&&s.data()&&s.data().v!=null)store.mem[k]=clone(s.data().v)}
+    var nm=store.mem.prefs&&store.mem.prefs.name;if(nm==="찬"||nm==="인선")store.me=nm;
+    for(var j=0;j<SH_DOCS.length;j++){var sd=await db.doc("shared/"+SH_DOCS[j]).get();if(sd.exists&&sd.data())store.mem[SH_DOCS[j]]=clone(sd.data().v||{})}
+    SH_COLS.forEach(function(col){
+      db.collection(col).onSnapshot(function(snap){var o={};snap.docs.forEach(function(d){var v=d.data();if(v)o[d.id]=clone(v)});store.mem[col]=o;store.emit()},
+        function(e){store.err=e;console.warn(col,e)})});
+    return true},
+  /* 개인 문서 저장 */
+  saveMe:function(k){
+    if(store.mode==="local"){store.lsSet(store.key(k),store.mem[k]);return}
+    clearTimeout(store.timers[k]);
+    store.timers[k]=setTimeout(function(){store.chain("me:"+k,function(){
+      return store.db.collection("data/users/"+store.uid).doc(k).set({v:clone(store.mem[k]),t:Date.now()})})},700)},
+  saveShared:function(k){
+    if(store.mode==="local"){store.lsSet(store.key(k,true),store.mem[k]);return}
+    store.chain("sh:"+k,function(){return store.db.doc("shared/"+k).set({v:clone(store.mem[k]),t:Date.now()})})},
+  /* 기록(공유 컬렉션 항목) */
+  saveItem:function(col,item){
+    item.updated=Date.now();store.mem[col][item.id]=item;
+    if(store.mode==="local")store.lsSet(store.key(col,true),store.mem[col]);
+    else store.chain(col+":"+item.id,function(){return store.db.collection(col).doc(item.id).set(clone(item))});
+    store.emit()},
+  delItem:function(col,id){
+    delete store.mem[col][id];
+    if(store.mode==="local")store.lsSet(store.key(col,true),store.mem[col]);
+    else store.chain(col+":"+id,function(){return store.db.collection(col).doc(id).delete()});
+    store.emit()},
+  chain:function(key,fn){
+    var prev=store.chains[key]||Promise.resolve();
+    store.chains[key]=prev.then(fn).catch(function(e){
+      var c=e&&e.code;
+      if(c==="quota_exceeded")toast("저장 공간이 가득 찼습니다. 오래된 기록을 정리해 주세요.");
+      else if(c==="invalid_argument")toast("이 계정은 저장 권한이 없습니다. 공유 설정을 확인해 주세요.");
+      else toast("저장을 못 했습니다. 잠시 후 다시 시도해 주세요.");
+      console.warn("저장 실패",key,e)})},
+  setWho:function(name){
+    store.me=name;
+    if(store.mode==="local"){store.lsSet("woorijip1:who",name);store.loadLocal()}
+    else{store.mem.prefs.name=name;store.saveMe("prefs")}
+    store.emit()},
+  list:function(col,type){return Object.keys(store.mem[col]).map(function(k){return store.mem[col][k]})
+      .filter(function(r){return !type||r.type===type}).sort(function(a,b){return (b.updated||0)-(a.updated||0)})},
+  exportAll:function(){return JSON.stringify({ver:W.ver,exported:new Date().toISOString(),who:store.me,mem:store.mem},null,2)}
+};
+W.my=function(k){return store.mem[k]};
+
+/* ---------- AI 코치 (Claude 호출 · 없으면 null) ---------- */
+var coachSvc=W.coach={
+  _p:null,
+  sample:function(){if(!coachSvc._p){coachSvc._p=(window.claude&&window.claude.use?race(window.claude.use("sample"),6000):Promise.resolve(null)).catch(function(){return null})}return coachSvc._p},
+  PERSONA:"당신은 부동산을 거의 모르는 부부를 가르치는 코치입니다. 존댓말과 쉬운 말을 쓰고, 최신 정책·시장 수치는 지어내지 않으며 모르면 모른다고 합니다. 개인 재무 숫자는 받지 않았으므로 추측하지 않습니다. 칭찬보다 정확한 점검을 우선합니다.",
+  ask:async function(prompt){
+    var s=await coachSvc.sample();if(!s)return {ok:false,reason:"nosample"};
+    try{var r=await s(coachSvc.PERSONA+"\n"+prompt,{modelTier:"quick",cache:false});return {ok:true,text:(r&&r.text)||""}}
+    catch(e){return {ok:false,reason:(e&&e.code)||"error"}}},
+  json:function(t){try{var m=String(t).match(/\{[\s\S]*\}/);return m?JSON.parse(m[0]):null}catch(e){return null}}
+};
+
+/* ---------- 등록 함수 ---------- */
+W.feature=function(f){W.features.push(f);W.features.sort(function(a,b){return (a.order||9)-(b.order||9)})};
+W.lesson=function(l){W.lessons[l.id]=l};
+W.widget=function(name,fn){W.widgets[name]=fn};
+W.block=function(name,fn){W.blocks[name]=fn};
+W.recordType=function(t){W.recordTypes[t.id]=t};
+
+/* ---------- 라우터 · 화면 ---------- */
+W.go=function(route){
+  W.route=route;W.render()};
+/* 한 번 더 눌러야 실행되는 버튼(confirm 대화상자는 쓸 수 없음) */
+W.twoTap=function(label,confirmLabel,fn,cls){
+  var b=h("button",{class:cls||"btn ghost"},label),t=null;
+  b.addEventListener("click",function(){
+    if(t){clearTimeout(t);t=null;fn();return}
+    b.textContent=confirmLabel;t=setTimeout(function(){t=null;b.textContent=label},3500)});
+  return b};
+W.mount=function(fn){W.cleanups.push(fn)};
+W.render=function(){
+  W.cleanups.splice(0).forEach(function(f){try{f()}catch(e){}});
+  W.autoRefresh=false;
+  var main=document.getElementById("main"),bar=document.getElementById("bar");
+  main.innerHTML="";bar.innerHTML="";
+  var parts=W.route.split("/"),fid=parts[0],f=W.features.filter(function(x){return x.id===fid})[0]||W.features[0];
+  var immersive=false,ctx={route:parts,go:W.go,set immersive(v){immersive=v},get immersive(){return immersive},bar:bar};
+  if(!store.ready){main.append(h("div",{class:"empty",text:"불러오는 중..."}));return}
+  if(!store.me||(store.mode==="db"&&!(store.mem.prefs&&store.mem.prefs.name))){main.append(whoView());return}
+  try{f.render(main,ctx)}catch(e){console.error(e);main.append(h("div",{class:"note",text:"화면을 그리다 문제가 생겼습니다: "+e.message}))}
+  if(!ctx.immersive){
+    var in_=h("div",{class:"in"});
+    W.features.forEach(function(x){in_.append(h("button",{class:"tb","aria-current":x.id===f.id?"page":null,onclick:function(){W.go(x.id)}},
+      h("span",{class:"ic","aria-hidden":"true",text:x.icon||"•"}),h("span",{text:x.label})))});
+    bar.append(h("div",{class:"tabbar"},in_))}
+  window.scrollTo(0,0)};
+function whoView(){
+  return h("div",{class:"card"},h("h2",{text:"누가 쓰나요?"}),
+    h("p",{text:"진도와 답변은 사람마다 따로 저장됩니다. 한 번만 고르면 됩니다."}),
+    h("div",{class:"row"},["찬","인선"].map(function(n){return h("button",{class:"btn",onclick:function(){store.setWho(n);W.render()}},n)})),
+    store.mode==="local"?h("p",{class:"muted",text:"지금은 이 기기에만 저장되는 모드입니다."}):null)}
+
+/* ---------- 부팅 ---------- */
+W.boot=async function(){
+  document.getElementById("main").append(h("div",{class:"empty",text:"불러오는 중..."}));
+  await store.init();
+  store.on(function(){if(W.autoRefresh)W.render()});
+  W.render();
+  var big=store.mem.prefs&&store.mem.prefs.big;if(big)document.documentElement.style.setProperty("--fs","20px")};
+
+;
+"use strict";
+/* 커리큘럼 마스터 v1 (78개) — 제목과 질문만 담는다. 본문은 content/lessons/ 에서 W.lesson()으로 등록한다.
+   e=1 은 심화(필요할 때 열기). mins 는 목표 소요 시간(분). */
+W.MODULES={
+ "0":"입문","1":"가격 원리","2":"돈과 금리","3":"대출 구조","4":"시장 지표 읽기","5":"사이클과 정책","6":"공급","7":"전세 시장",
+ "8":"지역","9":"단지","10":"호재·개발","11":"임장","12":"권리·계약·세금","13":"재무 시나리오","14":"종합 판단","15":"취득 경로","16":"확장·실전"};
+(function(){
+ var L=[
+ ["0-1","집 사는 일, 한 장으로 보기",0,12,"집을 살 때 무슨 일들이 어떤 순서로 있나"],
+ ["0-2","내 출발점 지도 그리기",0,10,"지금 내가 아는 것과 모르는 것은"],
+ ["0-3","매매·전세·월세",0,12,"세 가지는 뭐가 다르고, 전세는 왜 돈이 묶이나"],
+ ["0-4","평·㎡·층·세대수 읽기",0,12,"매물 정보의 숫자는 무슨 뜻인가"],
+ ["0-5","실거래가 직접 찾기",0,15,"실제로 얼마에 거래됐는지 어디서 보나"],
+ ["0-6","집값을 움직이는 네 가지 레버",0,15,"집값은 왜 오르고 내리나"],
+ ["0-7","대출 한 줄 이해",0,12,"빌린 돈은 왜 이자까지 갚아야 하나"],
+ ["1-1","가격은 어떻게 정해지나",0,22,"가격은 누가 어떻게 정하나"],
+ ["1-2","인구와 소득",0,22,"사람과 소득은 집값에 어떻게 연결되나"],
+ ["1-3","유효수요",0,25,"집을 사고 싶은 사람과 살 수 있는 사람은 어떻게 다른가"],
+ ["2-1","금리",0,22,"금리는 왜 움직이고 내 부담에 어떻게 닿나"],
+ ["2-2","금리와 자산가격",0,22,"금리가 오르면 집값은 왜 영향을 받나"],
+ ["2-3","경기 사이클",1,22,"경기가 좋고 나쁜 것은 집값과 어떤 관계인가"],
+ ["3-1","대출 원리",0,22,"원리금균등과 원금균등은 무엇이 다른가"],
+ ["3-2a","LTV: 얼마까지 빌려주나",0,20,"집값의 몇 %까지 빌릴 수 있나"],
+ ["3-2b","DTI·DSR: 내 소득으로 갚을 수 있나",0,22,"소득으로 갚을 수 있는지는 어떻게 따지나"],
+ ["3-3","정책금융",1,22,"정책대출은 일반대출과 무엇이 다른가"],
+ ["4-1","실거래·호가·지수",0,22,"어떤 가격 숫자를 믿어야 하나"],
+ ["4-2","거래량과 매물",0,22,"거래량과 매물은 시장에 무엇을 알려주나"],
+ ["4-3a","지금 분위기 읽기",0,20,"지금 시장 분위기를 지표 3개로 어떻게 읽나"],
+ ["4-3b","국면 가설 세우기",0,22,"읽은 것을 바탕으로 가설을 어떻게 세우나"],
+ ["5-1a","사이클 한 바퀴",0,20,"집값 흐름은 어떤 단계로 돌아가나"],
+ ["5-1b","앞서가는 신호, 늦게 오는 신호",0,22,"무엇이 먼저 움직이고 무엇이 나중에 움직이나"],
+ ["5-2","정책의 목적과 수단",0,22,"정책은 무엇을 목표로 어떤 수단을 쓰나"],
+ ["5-3","기대와 심리",0,22,"사람들의 기대는 가격을 어떻게 바꾸나"],
+ ["6-1","공급 구조",0,22,"집은 어떤 과정을 거쳐 시장에 나오나"],
+ ["6-2","입주물량과 미분양",0,22,"입주가 몰리거나 미분양이 쌓이면 무슨 일이 생기나"],
+ ["6-3","분양·청약 시장",1,22,"분양시장은 기존 주택 시장과 어떻게 연결되나"],
+ ["7-1","전세 구조와 전세가율",0,22,"전세는 왜 존재하고 전세가율은 무엇을 말하나"],
+ ["7-2","전세 위험",0,22,"전세에서 어떤 위험이 생기나"],
+ ["7-3","전세와 매매의 연결",0,22,"전세가 움직이면 매매는 왜 영향을 받나"],
+ ["8-1","서울·수도권 가격 구조",0,22,"지역마다 가격이 다른 이유는"],
+ ["8-2","일자리·교통·생활권",0,22,"사람들은 왜 이 지역에 모이나"],
+ ["8-3","학군·상권",1,22,"교육과 상권은 가격에 어떤 영향을 주나"],
+ ["8-4","지역 비교 실습",0,25,"접근성이 비슷한 두 지역의 격차는 왜 생기나"],
+ ["9-1","같은 지역 안 서열",0,22,"한 지역 안에서도 가격이 달라지는 이유는"],
+ ["9-2","단지 상품성",0,22,"좋은 단지는 무엇이 다른가"],
+ ["9-3","환금성",0,22,"팔 때 잘 팔리는 단지는"],
+ ["9-4","상대가격 비교",0,22,"대안과 비교하면 이 가격은 비싼가"],
+ ["10-1","교통 호재의 단계",0,22,"호재는 어디까지 진행됐나"],
+ ["10-2","실현 가능성과 수혜 범위",0,22,"정말 되는 일인가, 누가 혜택을 받나"],
+ ["10-3","가격 선반영",0,22,"호재가 이미 가격에 들어 있나"],
+ ["10-4","재건축·재개발 구조",1,22,"재건축은 왜 오래 걸리고 누가 이익을 보나"],
+ ["11-1","임장 전 준비",0,22,"임장에서 무엇을 확인해야 하나"],
+ ["11-2","현장 점검",0,25,"현장에서 무엇을 봐야 진짜가 보이나"],
+ ["11-3","임장 후 수정",0,22,"분석과 현장이 다른 점은 무엇인가"],
+ ["12-1","권리분석 기초",1,22,"등기부에서 무엇을 봐야 하나"],
+ ["12-2","매매계약 절차",0,22,"계약은 어떤 순서로 진행되나"],
+ ["12-3a","취득·보유 비용",0,22,"사고 나서 드는 돈은 무엇인가"],
+ ["12-3b","양도세와 갈아타기 비과세 구조",0,25,"팔 때 세금은 어떻게 정해지나"],
+ ["13-1","월 현금흐름",0,22,"매달 얼마가 나가고 얼마가 남나"],
+ ["13-2","스트레스 테스트",0,22,"금리·소득이 흔들려도 버티나"],
+ ["13-3","기회비용",0,22,"지금 살 것인가 기다릴 것인가"],
+ ["14-1","결정문 쓰기",0,25,"내 판단의 근거·가정·반증은 무엇인가"],
+ ["14-2","편향과 반대 논리",0,22,"내가 속고 있는 건 아닌가"],
+ ["14-3","갈아타기 전략",1,22,"상급지로 갈 때 무엇을 따져야 하나"],
+ ["15-1","집을 손에 넣는 길 지도",0,20,"집을 얻는 방법은 몇 가지고 어떻게 다른가"],
+ ["15-2","세입자 낀 매수(갭)",0,25,"세입자가 있는 집을 사면 무슨 일이 생기나"],
+ ["15-3","청약 구조",0,22,"청약은 어떤 식으로 당첨이 결정되나"],
+ ["15-4","분양가와 입주 시점 판단",0,22,"분양가가 정말 싼가, 자금은 언제 들어가나"],
+ ["15-5","분양권·입주권",0,22,"권리를 사면 무엇을 사는 것이고 위험은 무엇인가"],
+ ["15-6","정책금융·신혼·출산 지원 상품 지도",0,25,"우리가 쓸 수 있는 정책 대출과 특례는 무엇인가"],
+ ["15-7","공공·장기 임대(장기전세 등)",0,22,"당장 사지 않고 살면서 기회를 보는 길은"],
+ ["15-8","경·공매 기초",1,22,"경매는 일반 매매와 어떻게 다른가"],
+ ["15-9","남의 추천 해부하기",0,25,"“~하면 된다”는 말이 우리에게 맞나"],
+ ["16-1","규제지역·토지거래허가구역",0,22,"규제는 살 수 있는 집과 대출에 어떤 영향을 주나"],
+ ["16-2","신축·구축·재건축 기대 비교",0,22,"어떤 연식의 집을 살 것인가"],
+ ["16-3","팔기와 출구 전략",0,25,"언제, 어떻게 파나. 틀렸을 때는"],
+ ["16-4","협상·중개 실무",0,22,"중개사·매도자와 어떻게 이야기하나"],
+ ["16-5","건물 상태·관리 점검",0,22,"집의 물리적 상태는 어떻게 확인하나"],
+ ["16-6","통계·지표의 함정",0,22,"내가 본 숫자를 어디까지 믿을 수 있나"],
+ ["16-7","정보 출처 읽기",0,22,"이 말을 하는 사람은 무엇을 얻나"],
+ ["16-8","부부 의사결정",0,25,"둘의 우선순위가 다를 때 어떻게 정하나"],
+ ["16-9","월간 리뷰와 예측 복기",0,22,"내 판단이 맞았는지 어떻게 확인하나"],
+ ["16-10","부동산 vs 주식·예금",1,22,"같은 돈을 다른 곳에 두면 어떤가"],
+ ["16-11","증여·상속·부모 지원과 세금",1,22,"부모 도움이 들어오면 세금은 어떻게 되나"],
+ ["16-12","내가 임차인일 때",1,22,"지금 사는 전세를 어떻게 지키나"],
+ ["16-13","인구·가구 구조 장기 흐름",1,22,"장기적으로 수요는 어디로 가나"]];
+ W.CUR=L.map(function(a){return {id:a[0],title:a[1],e:a[2]===1,mins:a[3],q:a[4],mod:a[0].split("-")[0]}});
+ W.CURBY={};W.CUR.forEach(function(c){W.CURBY[c.id]=c});
+ /* 학습 순서 (6-3장). 심화는 필요할 때 열기 */
+ var P1="0-1 0-2 0-3 0-4 0-5 0-6 0-7 1-1 1-2 1-3 2-1 3-1 3-2a 3-2b 4-1 4-2 16-6 4-3a 5-2 8-1 8-2 9-1 9-2 14-1".split(" ");
+ var P2="2-2 4-3b 5-1a 5-1b 5-3 16-1 16-7 6-1 6-2 7-1 7-2 7-3".split(" ");
+ var P3="8-4 9-3 9-4 16-5 16-2 10-1 10-2 10-3 15-1 15-2 15-3 15-4 15-5 15-6 15-7 15-9".split(" ");
+ var P4="11-1 11-2 11-3 16-4 12-2 12-3a 12-3b 13-1 13-2 13-3 16-3 16-8 14-2 16-9".split(" ");
+ W.PHASES=[{n:1,name:"1. 시작",weeks:"1~12주",goal:"숫자·대출·시장 지표를 읽고 두 지역·두 단지를 비교해 선택 이유를 기록",ids:P1},
+  {n:2,name:"2. 시장·정책",weeks:"13~18주",goal:"지표 3개로 국면 가설을 세우고 정책의 영향을 설명",ids:P2},
+  {n:3,name:"3. 지역·단지·호재·경로",weeks:"19~26주",goal:"후보를 정하고 취득 경로를 비교하며 남의 추천을 해부",ids:P3},
+  {n:4,name:"4. 실전·결정",weeks:"27~33주",goal:"임장·협상·계약·재무·팔기까지 포함해 결정",ids:P4}];
+ W.PLAN=P1.concat(P2,P3,P4);
+ W.ELECTIVES=W.CUR.filter(function(c){return c.e}).map(function(c){return c.id});
+ W.TRIGGERS={"2-3":"월간 리뷰에서 경기 지표가 계속 막힐 때","3-3":"15-6 학습 전 복습이 필요할 때","6-3":"청약 관심 단지가 생길 때","8-3":"육아·학군이 우선순위로 올라올 때","10-4":"재건축·재개발 후보가 생길 때","12-1":"계약 단계 후보가 생기거나 경·공매에 관심이 생길 때","14-3":"첫 집 결정 뒤 다음 단계를 고민할 때","15-8":"경로 지도에서 관심이 생길 때","16-10":"13-3 학습 후 매수 시점이 고민될 때","16-11":"부모 지원 가능성이 생길 때","16-12":"전세 만기 12개월 전","16-13":"후보 지역을 장기 관점으로 비교할 때"};
+})();
+
+;
+"use strict";
+/* ===== 레슨 블록과 위젯 모음 =====
+   블록 시그니처: W.block(이름, function(b, ctx){ return DOM })
+   ctx: {lesson, get(id), set(id,v), rerender()}  — 상태는 개인 답변 문서에 레슨별로 저장된다. */
+(function(){
+var h=W.h,esc=W.esc;
+
+/* ----- 데이터 카드 표시 (시장 기능과 공유) ----- */
+var STATUS={confirmed:["확인","ok"],estimate:["추정","u"],unverified:["미확인","u"]};
+W.cardView=function(c){
+  var st=STATUS[c.status]||STATUS.unverified;
+  var old=c.asOf&&W.daysBetween?false:false;
+  var age=c.asOf?Math.round((Date.now()-new Date(c.asOf).getTime())/864e5):null;
+  return h("div",{class:"dcard"},
+    h("div",null,h("b",{text:c.label||"(이름 없음)"})," ",h("span",{class:"badge "+st[1],text:st[0]}),
+      age!=null&&age>45?h("span",{class:"badge old",text:" 기준일 "+age+"일 지남"}):null),
+    h("dl",null,h("dt",{text:"값"}),h("dd",{text:(c.value!==""&&c.value!=null?c.value:"—")+(c.unit?" "+c.unit:"")}),
+      h("dt",{text:"기준일"}),h("dd",{text:c.asOf||"—"}),
+      h("dt",{text:"출처"}),h("dd",{text:c.source||"—"}),
+      c.note?h("dt",{text:"메모"}):null,c.note?h("dd",{text:c.note}):null))};
+
+/* ----- 블록 ----- */
+W.block("coach",function(b){return h("div",{class:"card coach"},h("div",{class:"av",text:"코치"}),h("div",{class:"say",html:b.html}))});
+W.block("card",function(b){return h("div",{class:"card"},b.title?h("h2",{text:b.title}):null,h("div",{html:b.html||""}))});
+W.block("html",function(b){return h("div",{html:b.html})});
+W.block("terms",function(b){
+  return h("div",{class:"terms"},h("b",{text:"오늘 나오는 말"}),h("ul",{style:"margin:6px 0 0;padding-left:1.1em"},
+    b.items.map(function(t){return h("li",null,h("b",{text:t[0]}),": ",t[1])})))});
+W.block("widget",function(b,ctx){var fn=W.widgets[b.name];if(!fn)return h("div",{class:"note",text:"위젯을 찾을 수 없습니다: "+b.name});return fn(b,ctx)});
+W.block("alt",function(b,ctx){
+  var box=h("div"),on=!!ctx.get(b.id+":on");
+  function paint(){box.innerHTML="";if(on)box.append(h("div",{class:"good",style:"margin-top:10px",html:b.html}))}
+  var btn=h("button",{class:"btn ghost",onclick:function(){on=!on;ctx.set(b.id+":on",on);paint()}},b.label||"잘 모르겠어요. 다른 방식으로 설명해 주세요");
+  paint();return h("div",{class:"card"},h("div",{class:"row"},btn),box)});
+W.block("exceptions",function(b){
+  return h("div",{class:"card"},h("h2",{text:b.title}),b.intro?h("p",{text:b.intro}):null,
+    b.items.map(function(i){return h("details",null,h("summary",{text:i[0]}),h("p",{style:"margin:8px 0 4px",text:i[1]}),h("p",{class:"muted",style:"margin:0",text:i[2]}))}),
+    b.foot?h("p",{class:"muted",text:b.foot}):null)});
+W.block("mcq",function(b,ctx){
+  var box=h("div",{class:"card"}),pick=ctx.get(b.id);
+  function paint(){box.innerHTML="";box.append(h("h2",{text:b.title||"이해 점검"}),h("p",{html:b.q}));
+    b.opts.forEach(function(o,i){var cl="opt";if(pick===i)cl+=(i===b.answer?" right":" wrong");
+      box.append(h("button",{class:cl,onclick:function(){pick=i;ctx.set(b.id,i);paint()}},o))});
+    if(pick!=null)box.append(pick===b.answer?h("div",{class:"good",html:"<b>맞습니다.</b> "+b.explain}):h("div",{class:"note",html:"<b>다시 생각해 보세요.</b> "+b.hint}))}
+  paint();return box});
+W.block("datacard",function(b){
+  var c=W.store.mem.cards[b.cardId],box=h("div",{class:"card"});
+  box.append(h("h2",{text:b.title||"실제 시장에서는 어떻게 보일까요"}),b.html?h("div",{html:b.html}):null);
+  if(c)box.append(W.cardView(c));
+  else box.append(h("div",{class:"dcard"},h("b",{text:b.label||"데이터 카드"})," ",h("span",{class:"badge u",text:"아직 값 없음"}),
+    h("p",{class:"muted",style:"margin:6px 0 0",text:"월 1회 공식 자료로 값을 채웁니다. 시장 탭에서 직접 입력할 수도 있습니다. 값이 없으면 코치도 숫자를 말하지 않습니다."})));
+  box.append(h("p",{class:"muted",style:"margin-bottom:0",text:"모든 숫자는 값·기준일·출처·상태가 붙은 카드로만 들어옵니다."}));
+  return box});
+W.block("recordcta",function(b){
+  var rt=W.recordTypes[b.type];
+  return h("div",{class:"card"},h("h2",{text:b.title||"이 레슨의 과제"}),h("p",{html:b.html||""}),
+    h("button",{class:"btn",onclick:function(){W.go("records/new/"+b.type+(b.kind?"/"+b.kind:""))}},(rt?rt.label:"기록")+" 쓰러 가기"))});
+W.block("wrap",function(b,ctx){
+  return h("div",null,
+    h("div",{class:"card coach"},h("div",{class:"av",text:"코치"}),h("div",{class:"say"},
+      h("p",null,h("b",{text:"오늘의 핵심 원칙"})),h("ol",{style:"margin:0 0 .6em;padding-left:1.2em"},b.principles.map(function(p){return h("li",{html:p})})),
+      h("p",{class:"muted",text:b.foot||"원칙은 정답이 아니라 판단의 출발점입니다."}))),
+    h("div",{class:"card"},h("h3",{text:"오늘의 한 줄"}),h("p",{style:"margin:0",html:b.oneLine}),
+      h("p",{class:"muted",style:"margin:10px 0 0",text:"복습: 다음 레슨 시작 때 2분 질문, 2주 뒤와 6주 뒤에 다른 사례로 다시 묻습니다."}),
+      b.next?h("p",{class:"muted",style:"margin:6px 0 0",html:"<b>다음</b>: "+b.next}):null))});
+
+/* ----- 내 말로 설명 (AI 피드백, 없으면 키워드 점검) ----- */
+W.block("teachback",function(b,ctx){
+  var box=h("div",{class:"card"}),saved=ctx.get(b.id)||{text:"",conf:60,fb:null};
+  var ta=h("textarea",{"aria-label":"내 답변",placeholder:b.placeholder||"생각나는 대로 적어도 됩니다.",oninput:function(){saved.text=ta.value;ctx.set(b.id,saved)}});
+  ta.value=saved.text||"";
+  var confv=h("b",{text:saved.conf+"%"});
+  var conf=h("input",{type:"range",min:0,max:100,step:10,value:saved.conf,oninput:function(){saved.conf=+conf.value;confv.textContent=saved.conf+"%";ctx.set(b.id,saved)}});
+  var stat=h("span",{class:"muted"}),fbox=h("div");
+  var btn=h("button",{class:"btn",onclick:send},"코치에게 보내기");
+  function paintFb(){fbox.innerHTML="";var f=saved.fb;if(!f)return;
+    if(f.offline)fbox.append(h("div",{class:"note"},h("b",{text:"AI 연결 없이 간이 점검한 결과입니다."}),h("br"),f.good,h("br"),f.gap));
+    else{fbox.append(h("div",{class:"good"},h("b",{text:"잘한 점"}),h("br"),f.good),h("div",{class:"note"},h("b",{text:"빠진 점"}),h("br"),f.gap),
+      h("div",{class:"card",style:"margin:10px 0 0"},h("b",{text:"다음 질문"}),h("br"),f.next));}
+    if(f.offline)fbox.append(h("button",{class:"btn ghost",style:"margin-top:8px",onclick:function(){
+      var pr="[역할] 부동산 입문 코치. 정답을 길게 알려주지 말고 잘한 점 1개, 빠진 개념 1개(힌트로), 다음 질문 1개만 주세요.\n[레슨 핵심] "+b.core+"\n[질문] "+b.prompt.replace(/<[^>]+>/g,"")+"\n[내 답변] "+(saved.text||"");
+      var done=function(){W.toast("복사했습니다. Claude에 붙여넣어 보세요.")},fail=function(){W.toast("복사가 안 됩니다. 직접 적어 가세요.")};
+      try{navigator.clipboard.writeText(pr).then(done,fail)}catch(e){fail()}}},"Claude에 물어볼 프롬프트 복사"));
+    fbox.append(h("div",{class:"muted",style:"margin-top:6px",text:"이해 수준 "+(f.level!=null?f.level:"-")+" / 3 · 내 확신도 "+saved.conf+"%"}))}
+  function offline(t){var hit=[],miss=[];(b.keys||[]).forEach(function(k){(new RegExp(k[0]).test(t)?hit:miss).push(k[1])});
+    return {offline:true,good:hit.length?"언급한 개념: "+hit.join(", "):"아직 핵심 개념이 보이지 않습니다.",gap:miss.length?"빠진 개념: "+miss.join(", ")+". 이 중 하나를 앞의 그림과 연결해 보세요.":"핵심 개념을 모두 언급했습니다.",next:"",level:Math.min(3,hit.length)}}
+  async function send(){
+    var t=(ta.value||"").trim();if(t.length<10){stat.textContent="조금 더 적어 주세요.";return}
+    btn.disabled=true;stat.textContent="코치가 읽는 중...";
+    var r=await W.coach.ask("[레슨 핵심] "+b.core+"\n[질문] "+b.prompt+"\n[학습자 답변] "+t+"\n[할 일] 정답을 길게 알려주지 말고, 잘한 점 1개, 빠진 개념 1개(힌트 형태), 다음 질문 1개를 주세요. 이해수준은 0~3 정수. 아래 JSON만 출력하세요.\n{\"good\":\"\",\"gap\":\"\",\"next\":\"\",\"level\":0}");
+    var j=r.ok?W.coach.json(r.text):null;
+    saved.fb=(j&&j.good)?{good:String(j.good),gap:String(j.gap||""),next:String(j.next||""),level:typeof j.level==="number"?j.level:null}:offline(t);
+    saved.text=t;ctx.set(b.id,saved);btn.disabled=false;
+    stat.textContent=(j&&j.good)?"":(r.ok?"AI 응답을 읽지 못해 간이 점검으로 대체했습니다.":"AI 연결 없이 간이 점검만 했습니다.");paintFb()}
+  box.append(h("h2",{text:b.title||"내 말로 설명해 보세요"}),h("p",{html:b.prompt}),ta,
+    h("div",{class:"sl"},h("label",null,h("span",{text:"이 답에 얼마나 자신 있나요? (나중에 실제 이해와 비교합니다)"}),confv),conf),
+    h("div",{class:"muted",text:"코치에게 보내는 내용: 이 질문과 위 답변, 레슨 핵심 요약. 재무 정보는 보내지 않습니다."}),
+    h("div",{class:"row",style:"margin-top:10px"},btn,stat),fbox);
+  paintFb();return box});
+
+/* ----- 위젯: 가상 인구 시뮬레이션 (설명용, 실제 시장 아님) ----- */
+(function(){
+  function rng(seed){var s=seed;return function(){s=(s*1664525+1013904223)%4294967296;return s/4294967296}}
+  function norm(r){var u=0,v;while(!u)u=r();v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+  var pop=(function(){var r=rng(7),a=[];for(var i=0;i<100;i++){var z1=norm(r),z2=norm(r);a.push({inc:Math.exp(Math.log(6500)+0.35*z1),eq:Math.exp(Math.log(2.6)+0.75*(0.5*z1+0.87*z2))})}return a})();
+  W.ann=function(rate,years){var i=rate/100/12,n=(years||30)*12;return 12*i/(1-Math.pow(1+i,-n))};
+  function count(P,ltv,dsr,rate){var n=0;for(var k=0;k<pop.length;k++){var p=pop[k],cap=dsr/100*p.inc/W.ann(rate)/1e4,loan=Math.min(P*ltv/100,cap);if(p.eq+loan>=P)n++}return n}
+  function flags(P,ltv,dsr,rate){return pop.map(function(p){var cap=dsr/100*p.inc/W.ann(rate)/1e4,loan=Math.min(P*ltv/100,cap);return p.eq+loan>=P})}
+  W.widget("dots",function(b,ctx){
+    var st=ctx.get(b.id)||{ltv:20,dsr:30,pred:null};var box=h("div",{class:"card"});
+    function paint(){
+      var f=flags(10,st.ltv,st.dsr,4.5),c=f.filter(Boolean).length;
+      var grid=h("div",{class:"grid","aria-hidden":"true"});f.forEach(function(on){grid.append(h("div",{class:"dot"+(on?" on":"")}))});
+      var ltvv=h("b",{text:st.ltv+"%"}),dsrv=h("b",{text:st.dsr+"%"}),cnt=h("div",{class:"big",text:c+"명"});
+      function setv(k,v){st[k]=v;ctx.set(b.id,st);paint()}
+      box.innerHTML="";
+      box.append(h("h2",{text:"10억 원짜리 아파트, 사고 싶은 사람 100명"}),
+        h("p",{html:"아래 점 100개는 이 집을 <b>사고 싶어 하는</b> 사람 100명입니다. 색이 칠해진 사람은 실제로 <b>살 수 있는</b> 사람입니다."}),
+        h("div",{class:"muted",text:"가상의 설명용 숫자입니다. 금리 4.5%, 30년 상환으로 계산했습니다."}),grid,
+        h("div",{class:"row",style:"justify-content:center"},cnt,h("div",{class:"muted",text:"/ 100명이 살 수 있음"})),
+        h("div",{class:"sl"},h("label",null,h("span",null,h("b",{text:"LTV"})," 집값의 몇 %까지 빌려주나"),ltvv),
+          h("input",{type:"range",min:0,max:80,step:5,value:st.ltv,"aria-label":"LTV",oninput:function(e){st.ltv=+e.target.value;ctx.set(b.id,st);updateOnly()}})),
+        h("div",{class:"sl"},h("label",null,h("span",null,h("b",{text:"DSR"})," 연소득 중 원리금으로 쓸 수 있는 상한"),dsrv),
+          h("input",{type:"range",min:20,max:60,step:5,value:st.dsr,"aria-label":"DSR",oninput:function(e){st.dsr=+e.target.value;ctx.set(b.id,st);updateOnly()}})),
+        predBox());
+      function updateOnly(){var f2=flags(10,st.ltv,st.dsr,4.5);grid.innerHTML="";f2.forEach(function(on){grid.append(h("div",{class:"dot"+(on?" on":"")}))});
+        cnt.textContent=f2.filter(Boolean).length+"명";ltvv.textContent=st.ltv+"%";dsrv.textContent=st.dsr+"%"}
+    }
+    function predBox(){
+      if(!st.pred){return h("div",null,h("p",{style:"margin:12px 0 6px",html:"<b>찍어보기 (선택)</b>: LTV를 20%에서 60%로 올리고 DSR을 30%로 두면, 살 수 있는 사람은 지금의 몇 배가 될까요?"}),
+        h("div",{class:"chiprow"},[["1","거의 같다"],["2","2배 안팎"],["3","4배 이상"]].map(function(o){return h("button",{class:"chip",onclick:function(){st.pred=o[0];ctx.set(b.id,st);paint()}},o[1])})))}
+      var a=count(10,20,30,4.5),b2=count(10,60,30,4.5);
+      return h("div",{class:"good",style:"margin-top:12px",html:"실제로 해 보면 LTV 60%, DSR 30%에서 <b>"+b2+"명</b>입니다(LTV 20%일 때 "+a+"명). 사고 싶은 사람은 100명 그대로인데 살 수 있는 사람이 크게 늘었습니다. 슬라이더를 직접 움직여 확인해 보세요."})}
+    paint();return box});
+})();
+
+/* ----- 위젯: 대출 부담 계산기 (입력은 직접 수정, AI에 보내지 않음) ----- */
+W.widget("loanCalc",function(b,ctx){
+  var st=ctx.get(b.id)||{loan:2,rate:4.5};var s=W.store.mem.settings||{};var box=h("div",{class:"card"});
+  var loanv=h("b"),ratev=h("b"),pay=h("div",{class:"v"}),share=h("div",{class:"v"}),delta=h("p",{style:"margin:10px 0 0"});
+  function upd(){var loan=st.loan*1e8,p=loan*W.ann(st.rate)/12/1e4,p2=loan*W.ann(st.rate+1)/12/1e4,inc=+(W.store.mem.settings||{}).income||0;
+    loanv.textContent=st.loan.toFixed(1)+"억";ratev.textContent=st.rate.toFixed(1)+"%";pay.textContent=W.fmt(p)+"만원";
+    share.textContent=inc>0?(p/inc*100).toFixed(0)+"%":"소득을 입력하면 표시";
+    delta.innerHTML="금리가 1%p 오르면 월 <b>"+W.fmt(p2-p)+"만원</b> 늘어납니다.";ctx.set(b.id,st)}
+  var inc=h("input",{type:"number",min:0,step:10,placeholder:"비워 두어도 됩니다","aria-label":"월 실수령액",value:s.income||"",
+    oninput:function(e){W.store.mem.settings.income=+e.target.value||0;W.store.saveShared("settings");upd()}});
+  box.append(h("h2",{text:b.title||"내 상황에 대 보면"}),h("p",{text:b.intro||"빌리는 돈이 같아도 금리가 오르면 월 부담이 얼마나 달라지는지 직접 움직여 보세요."}),
+    h("div",{class:"sl"},h("label",null,h("span",{text:"대출 금액"}),loanv),h("input",{type:"range",min:0.5,max:5,step:0.5,value:st.loan,"aria-label":"대출 금액",oninput:function(e){st.loan=+e.target.value;upd()}})),
+    h("div",{class:"sl"},h("label",null,h("span",{text:"금리"}),ratev),h("input",{type:"range",min:2,max:8,step:0.5,value:st.rate,"aria-label":"금리",oninput:function(e){st.rate=+e.target.value;upd()}})),
+    h("div",{class:"sl"},h("label",null,h("span",{text:"부부 월 실수령액 (만원, 선택 입력)"})),inc),
+    h("div",{class:"two"},h("div",{class:"stat"},h("div",{class:"k",text:"월 상환액 (30년 원리금균등)"}),pay),h("div",{class:"stat"},h("div",{class:"k",text:"월 실수령액 대비"}),share)),
+    delta,h("div",{class:"note",html:"예시 계산입니다. 「실수령액 대비 %」는 세전 연소득과 모든 대출 원리금을 쓰는 DSR과 다릅니다. 입력한 소득은 부부 공유 설정에 저장되며 AI 코치에는 보내지 않습니다. 실제 대출 한도와 정책 수치는 금융기관 확인이 필요하고 여기에 반영되지 않았습니다."}));
+  upd();return box});
+
+/* ----- 위젯: 순서 맞추기 (누르는 순서대로 번호가 붙음) ----- */
+W.widget("order",function(b,ctx){
+  var st=ctx.get(b.id)||{picks:[],solved:false};var box=h("div",{class:"card"});
+  var idx=b.items.map(function(_,i){return i});var shuf=idx.slice();
+  var seed=b.seed||5;for(var i=shuf.length-1;i>0;i--){seed=(seed*1103515245+12345)%2147483648;var j=seed%(i+1);var t=shuf[i];shuf[i]=shuf[j];shuf[j]=t}
+  if(shuf.every(function(v,i){return v===i}))shuf.push(shuf.shift());
+  function paint(){
+    box.innerHTML="";box.append(h("h2",{text:b.title}),h("p",{html:b.prompt}));
+    var list=h("div",{class:"ord"});
+    shuf.forEach(function(orig){var pos=st.picks.indexOf(orig);var wrong=st.checked&&pos>=0&&pos!==orig;
+      list.append(h("button",{class:(pos>=0?"picked":"")+(wrong?" bad":""),disabled:st.solved,onclick:function(){
+        if(st.picks.indexOf(orig)>=0)st.picks=st.picks.filter(function(x){return x!==orig});else st.picks.push(orig);
+        st.checked=false;if(st.picks.length===b.items.length){st.checked=true;st.solved=st.picks.every(function(v,i){return v===i})}
+        ctx.set(b.id,st);paint()}},h("span",{class:"no",text:pos>=0?String(pos+1):""}),b.items[orig]))});
+    box.append(list);
+    if(st.checked&&!st.solved)box.append(h("div",{class:"note",html:b.retry||"순서가 아직 맞지 않습니다. 빨갛게 표시된 칸을 눌러 취소하고 다시 골라 보세요."}));
+    if(st.solved)box.append(h("div",{class:"good",html:b.done}));
+    if(st.picks.length&&!st.solved)box.append(h("button",{class:"btn ghost",onclick:function(){st={picks:[],solved:false};ctx.set(b.id,st);paint()}},"처음부터 다시"))}
+  paint();return box});
+})();
+
+;
+"use strict";
+/* ===== 추가 위젯: 자기 점검 지도, 매매·전세·월세 비교 ===== */
+(function(){
+var h=W.h;
+
+/* 자기 점검 지도: 항목마다 3단계로 스스로 표시. 점수 없음. 값은 답변 문서에 저장되어 나중에 같은 지도로 다시 비교한다. */
+W.widget("selfmap",function(b,ctx){
+  var st=ctx.get(b.id)||{v:{}};var box=h("div",{class:"card"});
+  var L=["처음 들어봄","들어는 봤는데 설명은 못 함","남에게 설명할 수 있음"];
+  function paint(){
+    box.innerHTML="";box.append(h("h2",{text:b.title}),h("p",{html:b.prompt}));
+    b.items.forEach(function(it,i){
+      var cur=st.v[i];
+      box.append(h("div",{style:"margin:12px 0 4px"},h("b",{text:(i+1)+". "+it[0]})),
+        h("div",{class:"muted",style:"margin:0 0 6px",text:it[1]}),
+        h("div",{class:"timebtn"},L.map(function(t,k){return h("button",{class:"pill"+(cur===k?" on":""),"aria-pressed":cur===k?"true":"false",onclick:function(){st.v[i]=k;ctx.set(b.id,st);paint()}},t)})))});
+    var n=Object.keys(st.v).length;
+    if(n<b.items.length)box.append(h("p",{class:"muted",text:"표시한 항목 "+n+" / "+b.items.length}));
+    else{
+      var g=[[],[],[]];b.items.forEach(function(it,i){g[st.v[i]].push(it[0])});
+      box.append(h("div",{class:"good",html:"<b>내 출발점 지도</b>"}),
+        h("div",{class:"note"},h("b",{text:"처음 들어봄 · "+g[0].length+"개"}),h("br"),g[0].join(", ")||"없음"),
+        h("div",{class:"note"},h("b",{text:"들어는 봤음 · "+g[1].length+"개"}),h("br"),g[1].join(", ")||"없음"),
+        h("div",{class:"note"},h("b",{text:"설명 가능 · "+g[2].length+"개"}),h("br"),g[2].join(", ")||"없음"),
+        h("p",{class:"muted",html:b.after||"점수가 아닙니다. \"처음 들어봄\"이 많은 것은 정상이고, 오히려 가장 빨리 늘어나는 구간입니다."}))}}
+  paint();return box});
+
+/* 매매·전세·월세: 같은 집을 세 방식으로 쓰면 목돈과 월 비용이 어떻게 다른가 (예시 계산) */
+W.widget("threeWays",function(b,ctx){
+  var st=ctx.get(b.id)||{price:6,ratio:70,dep:0.5,conv:5};var box=h("div",{class:"card"});
+  var out=h("div");
+  function eok(x){return (Math.round(x*100)/100).toString().replace(/\.0+$/,"")+"억"}
+  function upd(){
+    var jeonse=st.price*st.ratio/100;if(st.dep>jeonse)st.dep=Math.floor(jeonse*2)/2;
+    var rent=(jeonse-st.dep)*1e4*(st.conv/100)/12;
+    out.innerHTML="";
+    out.append(
+      h("div",{class:"dcard"},h("b",{text:"매매 · 내 집으로 산다"}),h("p",{style:"margin:6px 0 0",html:"필요한 돈 <b>"+eok(st.price)+"</b> (대출로 일부를 채울 수 있음)<br>다달이 나가는 돈: 대출 이자 등 (집주인이 되는 대가)<br>나중에: 집을 팔면 그때 가격을 받음"})),
+      h("div",{class:"dcard"},h("b",{text:"전세 · 큰 보증금을 맡기고 산다"}),h("p",{style:"margin:6px 0 0",html:"맡기는 돈 <b>"+eok(jeonse)+"</b><br>다달이 나가는 돈: 월세 없음<br>나중에: 계약이 끝나면 보증금을 <b>그대로</b> 돌려받음 (집주인이 줄 수 있어야 함)"})),
+      h("div",{class:"dcard"},h("b",{text:"월세 · 작은 보증금 + 다달이 낸다"}),h("p",{style:"margin:6px 0 0",html:"맡기는 돈 <b>"+eok(st.dep)+"</b><br>다달이 나가는 돈: 약 <b>"+W.fmt(rent)+"만원</b><br>나중에: 보증금만 돌려받고, 낸 월세는 돌아오지 않음"})),
+      h("div",{class:"note",html:"<b>갭 = 집값 − 전세금 = "+eok(st.price-jeonse)+"</b><br>전세를 끼고 집을 사면 필요한 현금이 대략 이만큼입니다 (세금·비용 제외). 전세가율이 높을수록 갭이 작아지고, 집값이 조금만 흔들려도 전세금이 집값에 가까워집니다."}));
+    ctx.set(b.id,st)}
+  function sl(label,key,min,max,step,fmt){
+    var v=h("b");function show(){v.textContent=fmt(st[key])}
+    var inp=h("input",{type:"range",min:min,max:max,step:step,value:st[key],"aria-label":label,oninput:function(e){st[key]=+e.target.value;show();upd()}});show();
+    return h("div",{class:"sl"},h("label",null,h("span",{text:label}),v),inp)}
+  box.append(h("h2",{text:b.title}),h("p",{html:b.prompt}),
+    sl("집값","price",3,15,0.5,eok),
+    sl("전세가율 (전세금 ÷ 집값)","ratio",40,90,5,function(v){return v+"%"}),
+    sl("월세로 할 때 보증금","dep",0,10,0.5,eok),
+    sl("전월세 전환율 (연)","conv",3,8,0.5,function(v){return v.toFixed(1)+"%"}),
+    out,h("div",{class:"muted",style:"margin-top:8px",html:b.foot||"예시 계산입니다. 실제 전세가율과 전환율은 지역·시기마다 다르고, 전환율에는 법으로 정해진 상한이 있어 정책 카드에서 날짜와 함께 확인합니다."}));
+  upd();return box});
+})();
+(function(){
+var h=W.h;
+/* ㎡ ↔ 평 환산 (1평 ≈ 3.3058㎡) */
+W.widget("areaConv",function(b,ctx){
+  var st=ctx.get(b.id)||{sqm:84};var box=h("div",{class:"card"});var out=h("div",{class:"stat"});
+  var v=h("b");
+  function upd(){v.textContent=st.sqm+"㎡";out.innerHTML="";out.append(h("div",{class:"k",text:"약 몇 평?"}),h("div",{class:"v",text:(st.sqm/3.3058).toFixed(1)+"평"}));ctx.set(b.id,st)}
+  box.append(h("h2",{text:b.title}),h("p",{html:b.prompt}),
+    h("div",{class:"sl"},h("label",null,h("span",{text:"면적(㎡)"}),v),h("input",{type:"range",min:20,max:135,step:1,value:st.sqm,"aria-label":"면적",oninput:function(e){st.sqm=+e.target.value;upd()}})),out,
+    h("div",{class:"note",html:"84㎡(전용)는 약 25.4평이지만, 보통 <b>34평형</b>이라 부릅니다. 부르는 평수는 공급면적 기준이기 때문입니다. 단지마다 다릅니다."}));
+  upd();return box});
+
+/* 상황 분류: 상황마다 선택지 중 하나를 고르는 위젯 */
+W.widget("leverSort",function(b,ctx){
+  var st=ctx.get(b.id)||{v:{}};var box=h("div",{class:"card"});
+  function paint(){box.innerHTML="";box.append(h("h2",{text:b.title}),h("p",{html:b.prompt}));
+    b.cases.forEach(function(c,i){var cur=st.v[i];
+      box.append(h("div",{style:"margin:10px 0 4px"},h("b",{text:(i+1)+". "+c[0]})),
+        h("div",{class:"timebtn"},b.options.map(function(o){var on=cur===o;
+          return h("button",{class:"pill"+(on?(o===c[1]?" ok":" bad"):""),"aria-pressed":on?"true":"false",onclick:function(){st.v[i]=o;ctx.set(b.id,st);paint()}},o)})))});
+    var n=Object.keys(st.v).length;
+    if(n===b.cases.length&&b.cases.every(function(c,i){return st.v[i]===c[1]}))box.append(h("div",{class:"good",html:b.done}));
+    else if(n===b.cases.length)box.append(h("div",{class:"note",text:"빨간 표시를 다시 눌러 골라 보세요."}))}
+  paint();return box});
+})();
+
+;
+"use strict";
+/* ===== 학습 기능: 시간 고르기 · 이어하기 · 로드맵 · 레슨 플레이어 ===== */
+(function(){
+var h=W.h,store=W.store;
+
+function prog(){var p=store.mem.progress;if(!p.lessons)p.lessons={};return p}
+function lp(id){var p=prog();if(!p.lessons[id])p.lessons[id]={piece:0,done:[],completed:false};return p.lessons[id]}
+function isDone(id){var l=prog().lessons&&prog().lessons[id];return !!(l&&l.completed)}
+function built(id){return !!W.lessons[id]}
+function nextLesson(){for(var i=0;i<W.PLAN.length;i++){var id=W.PLAN[i];if(!isDone(id)&&built(id))return id}return null}
+function nextPlanned(){for(var i=0;i<W.PLAN.length;i++){var id=W.PLAN[i];if(!isDone(id))return id}return null}
+function firstOpenPiece(id){var l=lp(id),d=l.done||[],n=W.lessons[id].pieces.length;for(var i=0;i<n;i++){if(!d[i])return i}return n-1}
+function weekCount(){var ps=prog().lessons||{},n=0,lim=Date.now()-7*864e5;Object.keys(ps).forEach(function(k){if(ps[k].completed&&(ps[k].at||0)>lim)n++});return n}
+function logEvt(o){o.t=Date.now();store.mem.log.push(o);if(store.mem.log.length>400)store.mem.log.splice(0,store.mem.log.length-400);store.saveMe("log")}
+function lessonCtx(id){
+  var a=store.mem.answers;if(!a[id])a[id]={};
+  return {lesson:W.lessons[id],get:function(k){return a[id][k]},set:function(k,v){a[id][k]=v;store.saveMe("answers")}}}
+function reviewLines(){var out=[];Object.keys(prog().lessons||{}).forEach(function(id){if(isDone(id)&&W.lessons[id]&&W.lessons[id].oneLine)out.push({id:id,t:W.lessons[id].title,line:W.lessons[id].oneLine})});return out}
+
+/* ---------- 홈 ---------- */
+function home(root,ctx){
+  var nid=nextLesson(),np=nextPlanned(),box=h("div");
+  root.append(h("h2",{style:"font-size:1.35rem",text:store.me+"님, 오늘도 한 조각만 해요"}),
+    h("p",{class:"muted",text:"정해진 시간표는 없습니다. 시간이 날 때 열고, 있는 시간만큼 하면 됩니다."}));
+  /* 이어하기 */
+  if(nid){
+    var l=W.lessons[nid],pi=firstOpenPiece(nid),started=(lp(nid).done||[]).some(Boolean);
+    root.append(h("div",{class:"card"},h("div",{class:"muted",text:started?"이어서":"다음 레슨"}),
+      h("h3",{style:"font-size:1.1rem;margin:2px 0",text:nid+" "+l.title}),
+      h("p",{class:"muted",style:"margin:0 0 10px",text:"조각 "+(pi+1)+"/"+l.pieces.length+" · "+l.pieces[pi].title+" · 약 "+(l.pieces[pi].mins||8)+"분"}),
+      h("button",{class:"btn",onclick:function(){ctx.go("learn/L/"+nid+"/"+pi)}},started?"이어하기":"시작하기")))}
+  else root.append(h("div",{class:"card"},h("h3",{text:"지금 열려 있는 레슨이 없습니다"}),
+    h("p",{style:"margin:0",text:np?"다음 순서는 "+np+" "+(W.CURBY[np]||{}).title+" 입니다. 아직 제작 전이라 곧 채워 넣습니다.":"모든 레슨을 마쳤습니다."})));
+  /* 시간 고르기 */
+  var sug=h("div");
+  root.append(h("div",{class:"card"},h("h3",{text:"지금 시간이 얼마나 있어요?"}),
+    h("div",{class:"timebtn"},[5,10,20].map(function(m){return h("button",{class:"pill",onclick:function(){suggest(m,sug,ctx)}},m===20?"20분 이상":m+"분")})),sug,
+    h("p",{class:"muted",style:"margin:8px 0 0",text:"중간에 끊어도 그 자리가 저장됩니다."})));
+  /* 이번 주 */
+  var wc=weekCount();
+  root.append(h("div",{class:"card"},h("div",{class:"row",style:"justify-content:space-between"},
+    h("div",null,h("b",{text:"이번 주"})," ",h("span",{class:"muted",text:"권장 레슨 2개 · 한 것 "+wc+"개"})),
+    h("span",{class:"muted",text:"못 채워도 괜찮습니다"}))));
+  /* 로드맵 */
+  root.append(h("h2",{style:"margin-top:18px",text:"전체 지도"}),
+    h("p",{class:"muted",text:"레슨 "+W.CUR.length+"개 · 핵심 "+W.CUR.filter(function(c){return !c.e}).length+"개, 심화 "+W.ELECTIVES.length+"개. 순서는 권장이고 건너뛸 수 있습니다."}));
+  W.PHASES.forEach(function(ph){
+    var doneN=ph.ids.filter(isDone).length,open=ph.ids.indexOf(np)>=0||(!np&&ph.n===1);
+    var d=h("details",{class:"phase card",open:open?true:null},
+      h("summary",null,ph.name," ",h("span",{class:"muted",text:ph.weeks+" · "+doneN+"/"+ph.ids.length})),
+      h("div",{class:"bar"},h("i",{style:"width:"+Math.round(doneN/ph.ids.length*100)+"%"})),
+      h("p",{class:"muted",style:"margin:4px 0",text:ph.goal}));
+    ph.ids.forEach(function(id){d.append(row(id,ctx,id===np))});
+    root.append(d)});
+  var el=h("details",{class:"phase card"},h("summary",null,"심화 ",h("span",{class:"muted",text:"필요할 때 열기 · "+W.ELECTIVES.filter(isDone).length+"/"+W.ELECTIVES.length})));
+  W.ELECTIVES.forEach(function(id){el.append(row(id,ctx,false,true))});
+  root.append(el)}
+function row(id,ctx,isNext,el){
+  var c=W.CURBY[id],bt=built(id),dn=isDone(id),lpr=prog().lessons&&prog().lessons[id],partial=lpr&&(lpr.done||[]).some(Boolean)&&!dn;
+  var st=dn?["완료","done"]:partial?["진행 중","now"]:bt?["열기","ready"]:["준비 중",""];
+  return h("button",{class:"lessonrow"+(c.e?" el":""),onclick:function(){ctx.go(bt?"learn/L/"+id+"/"+(dn?0:firstOpenPiece(id)):"learn/preview/"+id)}},
+    h("span",{class:"id",text:id}),h("span",{class:"t",text:c.title+(isNext?"  ← 다음":"")}),h("span",{class:"st "+st[1],text:st[0]}))}
+function suggest(m,box,ctx){
+  box.innerHTML="";var nid=nextLesson(),opts=[],rv=reviewLines();
+  if(nid){var l=W.lessons[nid],pi=firstOpenPiece(nid),pm=l.pieces[pi].mins||8;
+    if(m>=20)opts.push({t:nid+" "+l.title+" 계속하기 ("+(l.pieces.length-pi)+"조각 남음)",go:"learn/L/"+nid+"/"+pi});
+    else if(pm<=m+2)opts.push({t:"다음 조각: "+nid+" "+l.pieces[pi].title+" (약 "+pm+"분)",go:"learn/L/"+nid+"/"+pi});
+    else opts.push({t:"다음 조각은 약 "+pm+"분이라 조금 깁니다. 그래도 시작하기",go:"learn/L/"+nid+"/"+pi})}
+  if(rv.length){var r=rv[Math.floor(Math.random()*rv.length)];opts.push({t:"1분 복습: "+r.id+" "+r.t,go:"learn/review/"+r.id})}
+  if(m<=10)opts.push({t:"용어 카드 보기",go:"learn/terms"});
+  if(!opts.length)opts.push({t:"전체 지도 보기",go:"learn"});
+  opts.forEach(function(o){box.append(h("button",{class:"btn ghost",style:"width:100%;margin:6px 0;text-align:left",onclick:function(){ctx.go(o.go)}},o.t))})}
+
+/* ---------- 미리보기(아직 제작 전) · 복습 · 용어 ---------- */
+function preview(root,ctx,id){
+  var c=W.CURBY[id];if(!c){ctx.go("learn");return}
+  root.append(h("button",{class:"chip",onclick:function(){ctx.go("learn")}},"‹ 지도로"),
+    h("div",{class:"card",style:"margin-top:12px"},h("div",{class:"crumb",text:"M"+c.mod+" "+W.MODULES[c.mod]+" · 레슨 "+id+" · 약 "+c.mins+"분"}),
+      h("h2",{text:c.title}),h("p",{html:"<b>이 레슨이 답하는 질문</b><br>"+W.esc(c.q)}),
+      h("div",{class:"note",text:"아직 제작 전입니다. 계획된 순서에 맞춰 채워집니다."}),
+      c.e&&W.TRIGGERS[id]?h("p",{class:"muted",text:"열리는 조건: "+W.TRIGGERS[id]}):null))}
+function review(root,ctx,id){
+  var l=W.lessons[id];if(!l){ctx.go("learn");return}
+  root.append(h("div",{class:"card"},h("div",{class:"muted",text:"1분 복습 · "+id+" "+l.title}),h("h2",{text:"오늘의 한 줄"}),h("p",{html:l.oneLine}),
+    h("p",{class:"muted",text:"소리 내어 내 말로 한 번 바꿔 말해 보세요. 이것만 해도 진도로 인정됩니다."}),
+    h("button",{class:"btn",onclick:function(){logEvt({type:"review",id:id});ctx.go("learn")}},"했어요")))}
+function terms(root,ctx){
+  var all=[];Object.keys(W.lessons).forEach(function(id){W.lessons[id].pieces.forEach(function(p){p.blocks.forEach(function(b){if(b.t==="terms")b.items.forEach(function(t){all.push({id:id,t:t[0],d:t[1]})})})})});
+  root.append(h("button",{class:"chip",onclick:function(){ctx.go("learn")}},"‹ 돌아가기"),h("h2",{style:"margin-top:12px",text:"용어 카드"}));
+  if(!all.length)root.append(h("div",{class:"empty",text:"아직 모은 용어가 없습니다."}));
+  all.forEach(function(x){root.append(h("div",{class:"card"},h("b",{text:x.t}),h("p",{style:"margin:4px 0 0",text:x.d}),h("div",{class:"muted",text:"레슨 "+x.id})))})}
+
+/* ---------- 레슨 플레이어 ---------- */
+function player(root,ctx,id,pi){
+  var l=W.lessons[id];if(!l){ctx.go("learn/preview/"+id);return}
+  ctx.immersive=true;var c=W.CURBY[id],n=l.pieces.length;pi=Math.max(0,Math.min(n-1,pi));
+  var p=l.pieces[pi],pr=lp(id);pr.piece=pi;prog().last=id;store.saveMe("progress");
+  var lc=lessonCtx(id);
+  root.append(h("div",{class:"row",style:"justify-content:space-between"},h("button",{class:"chip",onclick:function(){ctx.go("learn")}},"‹ 오늘은 여기까지"),
+    h("span",{class:"muted",text:"자동 저장됨"})),
+    h("div",{class:"crumb",style:"margin-top:8px",text:"M"+c.mod+" "+W.MODULES[c.mod]+" › 레슨 "+id+" · 약 "+c.mins+"분"}),
+    h("h2",{style:"font-size:1.35rem",text:l.title}),
+    h("div",{class:"pieces",role:"tablist"},l.pieces.map(function(q,i){return h("button",{class:(pr.done&&pr.done[i]?"done":""),"aria-current":i===pi?"step":null,onclick:function(){ctx.go("learn/L/"+id+"/"+i)}},(pr.done&&pr.done[i]?"✓ ":"")+q.title+" · "+(q.mins||8)+"분")})));
+  p.blocks.forEach(function(b){var fn=W.blocks[b.t];if(!fn){root.append(h("div",{class:"note",text:"알 수 없는 블록: "+b.t}));return}
+    try{root.append(fn(b,lc))}catch(e){console.error(e);root.append(h("div",{class:"note",text:"블록을 그리다 문제가 생겼습니다: "+b.t}))}});
+  root.append(askBox(l,pi));
+  var bar=ctx.bar;
+  bar.append(h("div",{class:"nav"},h("div",{class:"in"},
+    h("button",{class:"btn ghost",disabled:pi===0,onclick:function(){ctx.go("learn/L/"+id+"/"+(pi-1))}},"이전"),
+    h("span",{class:"muted",text:"조각 "+(pi+1)+" / "+n}),
+    h("button",{class:"btn",onclick:function(){
+      pr.done=pr.done||[];pr.done[pi]=true;
+      if(pi<n-1){pr.piece=pi+1;store.saveMe("progress");ctx.go("learn/L/"+id+"/"+(pi+1))}
+      else{pr.completed=true;pr.at=Date.now();store.saveMe("progress");logEvt({type:"lesson",id:id});ctx.go("learn/done/"+id)}}},pi<n-1?"다음 조각":"레슨 끝내기"))))}
+function askBox(l,pi){
+  var q=h("textarea",{style:"min-height:70px","aria-label":"질문",placeholder:"궁금한 것을 적어 주세요"}),stat=h("span",{class:"muted"}),out=h("div");
+  var btn=h("button",{class:"btn ghost",onclick:async function(){
+    var t=q.value.trim();if(!t){stat.textContent="질문을 적어 주세요.";return}
+    var rec={q:t,lesson:l.id,piece:pi,t:Date.now(),a:null};store.mem.qbox.push(rec);store.saveMe("qbox");
+    stat.textContent="보관함에 저장했습니다. 코치가 답하는 중...";btn.disabled=true;
+    var r=await W.coach.ask("지금 레슨은 「"+l.title+"」입니다. 핵심: "+(l.core||"")+"\n질문: "+t+"\n4문장 이내로, 마지막 문장은 \"이제 레슨으로 돌아가 볼까요?\" 로 끝내세요.");
+    btn.disabled=false;
+    if(r.ok&&r.text){rec.a=r.text;store.saveMe("qbox");out.innerHTML="";out.append(h("div",{class:"good",text:r.text}));stat.textContent="";q.value=""}
+    else{out.innerHTML="";out.append(h("div",{class:"note",text:"AI 연결이 없거나 지금은 답을 못 가져왔습니다. 질문은 보관함에 남아 있습니다."}));stat.textContent=""}}},"질문 보내기");
+  return h("div",{class:"card"},h("details",null,h("summary",{text:"질문하기 (레슨은 그 자리에 그대로 있습니다)"}),h("div",{style:"margin-top:10px"},q,
+    h("div",{class:"row",style:"margin-top:8px"},btn,stat),out)))}
+function done(root,ctx,id){
+  var l=W.lessons[id],nid=nextLesson(),np=nextPlanned();
+  root.append(h("div",{class:"card coach"},h("div",{class:"av",text:"코치"}),h("div",{class:"say"},h("p",null,h("b",{text:store.me+"님, "+id+" "+l.title+" 끝났어요."})),
+    h("p",{html:"오늘의 한 줄: "+l.oneLine}),h("p",{class:"muted",text:"2일 뒤에 짧은 질문 1개, 2주 뒤와 6주 뒤에는 다른 사례로 다시 물어봅니다."}))),
+    h("div",{class:"card"},nid?h("div",null,h("div",{class:"muted",text:"다음 레슨"}),h("h3",{text:nid+" "+W.lessons[nid].title}),h("button",{class:"btn",onclick:function(){ctx.go("learn/L/"+nid+"/0")}},"바로 이어서")):
+      h("p",{style:"margin:0",text:np?"다음 순서 "+np+" "+(W.CURBY[np]||{}).title+" 은(는) 아직 제작 전입니다.":"모두 마쳤습니다."}),
+      h("div",{class:"sp"}),h("button",{class:"btn ghost",onclick:function(){ctx.go("learn")}},"여기까지 할게요")))}
+
+W.feature({id:"learn",label:"학습",icon:"📖",order:1,render:function(root,ctx){
+  var r=ctx.route;
+  if(r[1]==="L")return player(root,ctx,r[2],+r[3]||0);
+  if(r[1]==="done")return done(root,ctx,r[2]);
+  if(r[1]==="preview")return preview(root,ctx,r[2]);
+  if(r[1]==="review")return review(root,ctx,r[2]);
+  if(r[1]==="terms")return terms(root,ctx);
+  W.autoRefresh=false;home(root,ctx)}});
+})();
+
+;
+"use strict";
+/* 기록 유형 = 스키마. 새 유형은 W.recordType()만 추가하면 목록·폼·AI 검토가 자동으로 붙는다.
+   필드: t = text | area | select | date | scale | list | evidence | link | kind
+   req:true 는 "완성" 판정에 필요한 항목. */
+(function(){
+var KIND={k:"kind",t:"kind",label:"무엇을 위한 기록인가",hint:"학습 사례는 연습용(예산과 무관), 실제 후보는 우리가 정말 검토 중인 곳입니다. 두 가지는 섞이지 않게 따로 보여줍니다."};
+W.recordType({id:"region",label:"지역 선택 이유",icon:"🗺",title:"name",
+  intro:"이 지역을 왜 보는지, 무엇이 맞으면 계속 보고 무엇이 틀리면 접을지 적습니다.",
+  fields:[KIND,
+   {k:"name",t:"text",label:"지역 (동네 이름)",req:true},
+   {k:"who",t:"area",label:"누가 이 지역을 사고 싶어 하나(수요의 정체)",hint:"직장인? 신혼부부? 학부모? 구체적일수록 좋습니다.",req:true},
+   {k:"why",t:"area",label:"왜 사람들이 모이나(일자리·교통·생활권)",req:true},
+   {k:"hyp",t:"area",label:"내 가설",hint:"예: 일자리 접근성이 좋아 수요가 유지될 것이다",req:true},
+   {k:"evi",t:"evidence",label:"근거 (가능하면 데이터 카드 연결)",req:true},
+   {k:"counter",t:"area",label:"반대 근거·불리한 점",req:true},
+   {k:"fals",t:"area",label:"무엇이 확인되면 틀렸다고 보나(반증 조건)",req:true},
+   {k:"verify",t:"area",label:"앞으로 확인할 것"},
+   {k:"conf",t:"scale",label:"지금 얼마나 확신하나"}],
+  critique:"지역 선택 이유"});
+W.recordType({id:"complex",label:"단지 선택 이유",icon:"🏢",title:"name",
+  intro:"같은 지역 안에서 왜 이 단지인지, 대안과 비교해 적습니다.",
+  fields:[KIND,
+   {k:"name",t:"text",label:"단지 이름",req:true},
+   {k:"region",t:"link",label:"어느 지역 기록과 이어지나",types:["region"]},
+   {k:"pos",t:"area",label:"이 지역 서열에서 어디쯤인가",req:true},
+   {k:"prod",t:"area",label:"상품성(연식·세대수·평형·구조·관리)",req:true},
+   {k:"liq",t:"area",label:"팔 때 잘 팔리나(환금성)",req:true},
+   {k:"rel",t:"area",label:"대안과 비교한 상대가격",hint:"비교 대상과 그 이유를 같이 적습니다.",req:true},
+   {k:"evi",t:"evidence",label:"근거 (가능하면 데이터 카드 연결)",req:true},
+   {k:"counter",t:"area",label:"반대 근거·불리한 점",req:true},
+   {k:"fals",t:"area",label:"무엇이 확인되면 접나(반증 조건)",req:true},
+   {k:"conf",t:"scale",label:"지금 얼마나 확신하나"}]});
+W.recordType({id:"visitplan",label:"임장 계획",icon:"🚶",title:"target",
+  intro:"가기 전에 확인할 가설과 질문을 정합니다. 가설 없이 가면 눈에 보이는 것만 보게 됩니다.",
+  fields:[KIND,
+   {k:"target",t:"text",label:"어디를 가나",req:true},
+   {k:"link",t:"link",label:"연결된 기록",types:["region","complex"]},
+   {k:"date",t:"date",label:"날짜"},
+   {k:"hyps",t:"list",label:"확인할 가설 (2~3개)",req:true},
+   {k:"checks",t:"list",label:"현장에서 볼 것(동선·시간대·소음·경사·상가 등)",req:true},
+   {k:"qs",t:"list",label:"중개사·주민에게 물을 것"}]});
+W.recordType({id:"visitreview",label:"임장 후 수정",icon:"📝",title:"target",
+  intro:"분석과 현장이 달랐던 점을 적고, 가설을 어떻게 고쳤는지 남깁니다.",
+  fields:[KIND,
+   {k:"target",t:"text",label:"어디를 다녀왔나",req:true},
+   {k:"plan",t:"link",label:"어느 임장 계획이었나",types:["visitplan"]},
+   {k:"seen",t:"area",label:"실제로 본 것(사실만)",req:true},
+   {k:"diff",t:"area",label:"분석과 달랐던 점",hint:"달랐던 게 없으면 왜 없었는지도 적습니다.",req:true},
+   {k:"fix",t:"area",label:"가설을 어떻게 고쳤나",req:true},
+   {k:"next",t:"area",label:"다음에 확인할 것"},
+   {k:"conf",t:"scale",label:"임장 후 확신"}]});
+W.recordType({id:"decision",label:"결정문",icon:"⚖️",title:"title",
+  intro:"선택, 이유, 가정, 틀릴 조건을 한 장에 적습니다. 나중에 맞았는지 확인하는 기준이 됩니다.",
+  fields:[KIND,
+   {k:"title",t:"text",label:"무엇을 결정하나",req:true},
+   {k:"choice",t:"area",label:"선택(한 문장)",req:true},
+   {k:"why",t:"list",label:"이유",req:true},
+   {k:"assume",t:"list",label:"이 선택이 맞으려면 참이어야 하는 가정",req:true},
+   {k:"counter",t:"area",label:"가장 강한 반대 논리",req:true},
+   {k:"fals",t:"list",label:"틀릴 조건(이게 보이면 접는다)",req:true},
+   {k:"verify",t:"list",label:"결정 전에 확인할 것"},
+   {k:"chan",t:"area",label:"찬의 의견"},
+   {k:"inseon",t:"area",label:"인선의 의견"},
+   {k:"agree",t:"area",label:"합의 내용 (의견이 다르면 어떻게 정했나)"},
+   {k:"conf",t:"scale",label:"지금 얼마나 확신하나"}]});
+W.recordType({id:"prediction",label:"월간 예측",icon:"🎯",title:"ind",
+  intro:"시장 지표를 보고 방향을 예측해 기록합니다. 한 달, 세 달 뒤에 맞춰 보며 판단력을 점검합니다.",
+  fields:[
+   {k:"ind",t:"text",label:"무엇을 예측하나(지표·지역)",req:true},
+   {k:"dir",t:"select",label:"방향",opts:["상승","보합","하락"],req:true},
+   {k:"why",t:"area",label:"이유",req:true},
+   {k:"fals",t:"area",label:"이 예측이 틀렸다고 판단할 조건"},
+   {k:"conf",t:"scale",label:"확신도",req:true},
+   {k:"at",t:"date",label:"언제 확인하나",req:true},
+   {k:"res",t:"select",label:"결과 (확인 시점에 기록)",opts:["","맞음","부분적으로 맞음","틀림"]},
+   {k:"err",t:"select",label:"틀렸다면 원인",opts:["","정보 부족","편향","전제 오류","운"]},
+   {k:"note",t:"area",label:"복기 메모"}]});
+})();
+
+;
+"use strict";
+/* ===== 기록 기능: 스키마로 만든 목록·폼·AI 검토 (지역·단지·임장·결정문·예측 공통) ===== */
+(function(){
+var h=W.h,store=W.store;
+var KIND_LABEL={study:"학습 사례",real:"실제 후보"};
+function isEmpty(f,v){
+  if(v==null)return true;
+  if(f.t==="list")return !(v||[]).some(function(x){return String(x).trim()});
+  if(f.t==="evidence")return !(v||[]).some(function(x){return String(x.text||"").trim()});
+  if(f.t==="scale")return false;
+  return String(v).trim()===""}
+function missing(rt,rec){return rt.fields.filter(function(f){return f.req&&isEmpty(f,rec.data[f.k])})}
+function titleOf(rt,rec){return (rec.data[rt.title]||"").trim()||"(제목 없음)"}
+function dateStr(t){var d=new Date(t||Date.now());return (d.getMonth()+1)+"월 "+d.getDate()+"일"}
+
+/* ---------- 목록 ---------- */
+function list(root,ctx){
+  W.autoRefresh=true;
+  var types=Object.keys(W.recordTypes),f=W.recFilter||(W.recFilter={type:"",kind:""});
+  root.append(h("h2",{style:"font-size:1.35rem",text:"기록"}),
+    h("p",{class:"muted",text:"왜 이것을 골랐는지 남깁니다. 나중에 맞았는지 확인하는 기준이 됩니다."}));
+  var sub=h("div",{class:"sub"});
+  [["","전체"]].concat(types.map(function(t){return [t,W.recordTypes[t].label]})).forEach(function(o){
+    sub.append(h("button",{class:"pill","aria-pressed":String(f.type===o[0]),onclick:function(){f.type=o[0];W.render()}},o[1]))});
+  root.append(sub);
+  var sub2=h("div",{class:"sub"});
+  [["","모두"],["study","학습 사례"],["real","실제 후보"]].forEach(function(o){
+    sub2.append(h("button",{class:"pill","aria-pressed":String(f.kind===o[0]),onclick:function(){f.kind=o[0];W.render()}},o[1]))});
+  root.append(sub2);
+  var newRow=h("div",{class:"row",style:"margin-bottom:8px"});
+  (f.type?[f.type]:types).forEach(function(t){newRow.append(h("button",{class:"btn ghost",style:"min-height:40px;padding:8px 12px;font-size:.9rem",onclick:function(){ctx.go("records/new/"+t+(f.kind?"/"+f.kind:""))}},"+ "+W.recordTypes[t].label))});
+  root.append(newRow);
+  var items=store.list("records",f.type).filter(function(r){return !f.kind||r.kind===f.kind});
+  if(!items.length)root.append(h("div",{class:"empty",text:"아직 기록이 없습니다. 위 버튼으로 첫 기록을 만들어 보세요."}));
+  items.forEach(function(r){var rt=W.recordTypes[r.type];if(!rt)return;var miss=missing(rt,r).length;
+    root.append(h("button",{class:"rec",onclick:function(){ctx.go("records/edit/"+r.id)}},
+      h("div",{class:"tt",text:titleOf(rt,r)}),
+      h("div",{class:"meta"},rt.label+" · ",r.kind?h("span",{class:"badge "+r.kind,text:KIND_LABEL[r.kind]}):null," ",
+        h("span",{class:"badge "+(miss?"u":"ok"),text:miss?"초안 · 빈 항목 "+miss:"완성"})," · "+dateStr(r.updated)+" · "+(r.author||""))))});
+  root.append(h("div",{class:"note",text:"학습 사례는 예산과 무관한 연습용이고, 실제 후보는 우리가 정말 검토 중인 곳입니다. 둘을 섞으면 연습 결과가 실제 판단을 흐리기 때문에 따로 표시합니다."}))}
+
+/* ---------- 폼 ---------- */
+function form(root,ctx,rec,isNew){
+  var rt=W.recordTypes[rec.type];if(!rt){ctx.go("records");return}
+  var inputs={};
+  root.append(h("button",{class:"chip",onclick:function(){ctx.go("records")}},"‹ 목록"),
+    h("h2",{style:"margin-top:12px",text:(isNew?"새 ":"")+rt.label}),h("p",{class:"muted",text:rt.intro||""}));
+  var cards=store.list("cards");
+  rt.fields.forEach(function(f){
+    var wrap=h("div",{class:"fld"}),id="f-"+f.k;
+    var lab=h("label",{for:id},f.label+(f.req?" *":""));
+    wrap.append(lab);if(f.hint)wrap.append(h("p",{class:"hint",text:f.hint}));
+    var v=f.t==="kind"?rec.kind:rec.data[f.k];
+    if(f.t==="text"||f.t==="date"){var i=h("input",{type:f.t==="date"?"date":"text",id:id});i.value=v||"";inputs[f.k]=function(){return i.value};wrap.append(i)}
+    else if(f.t==="area"){var a=h("textarea",{id:id});a.value=v||"";inputs[f.k]=function(){return a.value};wrap.append(a)}
+    else if(f.t==="select"||f.t==="kind"){
+      var opts=f.t==="kind"?[["study","학습 사례"],["real","실제 후보"]]:f.opts.map(function(o){return [o,o||"선택 안 함"]});
+      var s=h("select",{id:id},opts.map(function(o){return h("option",{value:o[0],selected:(v||(f.t==="kind"?"study":""))===o[0]?true:null},o[1])}));
+      if(f.t==="kind"){inputs.__kind=function(){return s.value}}else inputs[f.k]=function(){return s.value};wrap.append(s)}
+    else if(f.t==="scale"){var val=v==null?60:v,out=h("b",{text:val+"%"}),r=h("input",{type:"range",min:0,max:100,step:10,id:id,value:val,oninput:function(){out.textContent=r.value+"%"}});
+      inputs[f.k]=function(){return +r.value};lab.append(" ",out);wrap.append(r)}
+    else if(f.t==="list"){var rows=h("div"),vals=(v&&v.length?v.slice():[""]);
+      function paintList(){rows.innerHTML="";vals.forEach(function(x,idx){var t=h("textarea",{style:"min-height:44px","aria-label":f.label+" "+(idx+1),oninput:function(){vals[idx]=t.value}});t.value=x;
+        rows.append(h("div",{class:"li"},t,h("button",{class:"chip x","aria-label":"삭제",onclick:function(){vals.splice(idx,1);if(!vals.length)vals.push("");paintList()}},"✕")))})}
+      paintList();wrap.append(rows,h("button",{class:"chip",onclick:function(){vals.push("");paintList()}},"+ 추가"));inputs[f.k]=function(){return vals.filter(function(x){return String(x).trim()})}}
+    else if(f.t==="evidence"){var ev=h("div"),evs=(v&&v.length?clone2(v):[{text:"",cardId:""}]);
+      function paintEv(){ev.innerHTML="";evs.forEach(function(x,idx){
+        var t=h("textarea",{style:"min-height:44px","aria-label":"근거 "+(idx+1),oninput:function(){x.text=t.value}});t.value=x.text||"";
+        var sel=h("select",{"aria-label":"연결할 데이터 카드",onchange:function(){x.cardId=sel.value;paintEv()}},
+          h("option",{value:""},"(카드 연결 없음)"),cards.map(function(c){return h("option",{value:c.id,selected:x.cardId===c.id?true:null},(c.label||"카드")+" · "+(c.asOf||"기준일 없음"))}));
+        var c=x.cardId&&store.mem.cards[x.cardId];
+        ev.append(h("div",{class:"card",style:"margin:6px 0;padding:10px"},t,h("div",{class:"sp"}),sel,c?h("div",{style:"margin-top:8px"},W.cardView(c)):(x.text&&!x.cardId?h("p",{class:"muted",style:"margin:6px 0 0",text:"데이터 카드가 연결되지 않은 근거입니다. 숫자라면 시장 탭에서 카드를 만들어 연결하세요."}):null),
+          h("button",{class:"chip",style:"margin-top:6px",onclick:function(){evs.splice(idx,1);if(!evs.length)evs.push({text:"",cardId:""});paintEv()}},"이 근거 삭제")))})}
+      paintEv();wrap.append(ev,h("button",{class:"chip",onclick:function(){evs.push({text:"",cardId:""});paintEv()}},"+ 근거 추가"));inputs[f.k]=function(){return evs.filter(function(x){return String(x.text||"").trim()})}}
+    else if(f.t==="link"){var pool=[];(f.types||[]).forEach(function(t){pool=pool.concat(store.list("records",t))});
+      var ls=h("select",{id:id},h("option",{value:""},"(연결 없음)"),pool.map(function(r){return h("option",{value:r.id,selected:v===r.id?true:null},W.recordTypes[r.type].label+" · "+titleOf(W.recordTypes[r.type],r))}));
+      inputs[f.k]=function(){return ls.value};wrap.append(ls)}
+    root.append(wrap)});
+  var stat=h("div"),critBox=h("div");
+  function collect(){var d={};rt.fields.forEach(function(f){if(f.t==="kind")return;if(inputs[f.k])d[f.k]=inputs[f.k]()});
+    rec.data=d;if(inputs.__kind)rec.kind=inputs.__kind();rec.author=rec.author||store.me;return rec}
+  function save(quiet){collect();store.saveItem("records",rec);if(!quiet)W.toast("저장했습니다.");return rec}
+  root.append(h("div",{class:"row",style:"margin:16px 0"},
+    h("button",{class:"btn",onclick:function(){save();var m=missing(rt,rec);if(m.length)stat.replaceChildren(h("div",{class:"note",text:"초안으로 저장했습니다. 비어 있는 필수 항목: "+m.map(function(f){return f.label}).join(" / ")}));else stat.replaceChildren(h("div",{class:"good",text:"완성으로 저장했습니다."}));if(isNew){isNew=false}}},"저장"),
+    h("button",{class:"btn ghost",onclick:function(){review(save(true),rt,critBox)}},"코치에게 검토받기"),
+    isNew?null:W.twoTap("삭제","한 번 더 누르면 삭제됩니다",function(){store.delItem("records",rec.id);ctx.go("records")})),stat,critBox,
+    h("div",{class:"muted",text:"코치에게 보내는 내용: 이 기록의 항목과 내용. 재무 숫자는 보내지 않으니 이 기록에 적지 마세요."}));
+  if(rec.crit)showCrit(rec.crit,critBox)}
+function clone2(o){return JSON.parse(JSON.stringify(o))}
+
+/* ---------- 검토: 규칙 점검(항상) + 코치 의견(가능하면) ---------- */
+function ruleCheck(rt,rec){
+  var out=[],m=missing(rt,rec);
+  m.forEach(function(f){out.push("비어 있음: "+f.label)});
+  var ev=rt.fields.filter(function(f){return f.t==="evidence"})[0];
+  if(ev&&!isEmpty(ev,rec.data[ev.k])){var ne=(rec.data[ev.k]||[]).filter(function(x){return !x.cardId}).length;
+    if(ne)out.push("데이터 카드가 연결되지 않은 근거가 "+ne+"개 있습니다. 숫자라면 출처와 기준일을 확인할 수 있게 카드를 연결하세요.")}
+  var cf=rt.fields.filter(function(f){return f.k==="conf"})[0];
+  if(cf&&rec.data.conf>=80&&(isEmpty({t:"area"},rec.data.counter)))out.push("확신은 높은데 반대 근거가 비어 있습니다. 반대 쪽 근거를 먼저 찾아 보세요.");
+  return out}
+function showCrit(c,box){
+  box.innerHTML="";var card=h("div",{class:"card"},h("h3",{text:"점검 결과"}));
+  if(c.rules&&c.rules.length)card.append(h("div",{class:"note"},h("b",{text:"기록 점검"}),h("ul",{style:"margin:6px 0 0;padding-left:1.1em"},c.rules.map(function(x){return h("li",{text:x})}))));
+  else card.append(h("div",{class:"good",text:"필수 항목은 모두 채워졌습니다."}));
+  if(c.ai){["assumptions","counter","data"].forEach(function(k){var t={assumptions:"검증되지 않은 가정",counter:"빠진 반대 근거·반증",data:"확인하면 판단이 바뀔 수 있는 데이터"}[k];
+    if(c.ai[k]&&c.ai[k].length)card.append(h("div",{class:"card",style:"margin:8px 0 0"},h("b",{text:t}),h("ul",{style:"margin:6px 0 0;padding-left:1.1em"},c.ai[k].map(function(x){return h("li",{text:String(x)})}))))})}
+  else if(c.aiNote)card.append(h("p",{class:"muted",text:c.aiNote}));
+  box.append(card)}
+async function review(rec,rt,box){
+  var crit={rules:ruleCheck(rt,rec),ai:null,aiNote:""};showCrit(Object.assign({},crit,{aiNote:"코치가 읽는 중..."}),box);
+  var body=rt.fields.filter(function(f){return f.t!=="kind"&&f.t!=="link"}).map(function(f){var v=rec.data[f.k];
+    if(f.t==="list")v=(v||[]).join(" / ");if(f.t==="evidence")v=(v||[]).map(function(x){var c=x.cardId&&store.mem.cards[x.cardId];return x.text+(c?" [카드: "+c.label+" "+c.value+(c.unit||"")+", 기준일 "+(c.asOf||"없음")+", 상태 "+c.status+"]":" [카드 없음]")}).join(" / ");
+    return "- "+f.label+": "+(v==null||v===""?"(비어 있음)":v)}).join("\n");
+  var r=await W.coach.ask("[기록 유형] "+rt.label+" ("+(KIND_LABEL[rec.kind]||"해당 없음")+")\n"+body+"\n[할 일] 이 기록을 비판적으로 점검하세요. 칭찬은 쓰지 말고, 최신 시장 수치는 지어내지 마세요. 아래 JSON만 출력하세요.\n{\"assumptions\":[\"검증되지 않은 가정 최대 2개\"],\"counter\":[\"빠진 반대 근거나 반증 1~2개\"],\"data\":[\"확인하면 판단이 바뀔 수 있는 데이터 1~2개\"]}");
+  var j=r.ok?W.coach.json(r.text):null;
+  if(j&&(j.assumptions||j.counter||j.data))crit.ai={assumptions:j.assumptions||[],counter:j.counter||[],data:j.data||[]};
+  else crit.aiNote=r.ok?"코치 응답을 읽지 못했습니다. 위 기록 점검만 표시합니다.":"AI 연결이 없어 기록 점검만 했습니다.";
+  rec.crit=crit;store.saveItem("records",rec);showCrit(crit,box)}
+
+W.feature({id:"records",label:"기록",icon:"🗂",order:2,render:function(root,ctx){
+  var r=ctx.route;
+  if(r[1]==="new"){var rt=W.recordTypes[r[2]];if(!rt)return list(root,ctx);
+    return form(root,ctx,{id:W.uid?W.uid():"r"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),type:r[2],kind:r[3]||(rt.fields[0].t==="kind"?"study":null),data:{},created:Date.now(),author:store.me},true)}
+  if(r[1]==="edit"){var rec=store.mem.records[r[2]];if(!rec)return list(root,ctx);return form(root,ctx,JSON.parse(JSON.stringify(rec)),false)}
+  list(root,ctx)}});
+})();
+
+;
+"use strict";
+/* ===== 시장(데이터 카드) · 판단(월간 리뷰) · 도구(재무·질문 보관함·설정) ===== */
+(function(){
+var h=W.h,store=W.store;
+W.uid=function(p){return (p||"r")+Date.now().toString(36)+Math.random().toString(36).slice(2,6)};
+var ST=[["confirmed","확인됨"],["estimate","추정"],["unverified","미확인"]];
+
+/* ---------- 시장: 데이터 카드 ---------- */
+/* 레슨이 요청하는 카드 자리: 레슨의 datacard 블록에서 자동 수집 */
+function slots(){var o={};Object.keys(W.lessons).forEach(function(id){W.lessons[id].pieces.forEach(function(p){p.blocks.forEach(function(b){
+  if(b.t==="datacard"&&b.cardId&&!o[b.cardId])o[b.cardId]={label:b.label||b.cardId,lesson:id}})})});return o}
+function market(root,ctx){
+  var r=ctx.route;
+  if(r[1]==="new"){var sl=r[2]&&slots()[r[2]];
+    if(sl&&store.mem.cards[r[2]])return cardForm(root,ctx,JSON.parse(JSON.stringify(store.mem.cards[r[2]])),false);
+    return cardForm(root,ctx,{id:sl?r[2]:W.uid("c"),label:sl?sl.label:"",value:"",unit:"",asOf:W.today(),source:"",status:"unverified",note:""},true)}
+  if(r[1]==="edit"){var c=store.mem.cards[r[2]];if(c)return cardForm(root,ctx,JSON.parse(JSON.stringify(c)),false)}
+  W.autoRefresh=true;
+  root.append(h("h2",{style:"font-size:1.35rem",text:"시장 · 데이터 카드"}),
+    h("p",{class:"muted",text:"모든 숫자는 값·기준일·출처·상태가 붙은 카드로만 들어옵니다. 카드에 없는 숫자는 레슨과 코치도 사실처럼 말하지 않습니다."}));
+  var all=store.list("cards"),stale=all.filter(function(c){return c.asOf&&Date.now()-new Date(c.asOf).getTime()>35*864e5});
+  root.append(h("button",{class:"btn",onclick:function(){ctx.go("market/new")}},"+ 카드 추가"));
+  if(stale.length)root.append(h("div",{class:"note",text:"갱신이 필요한 카드 "+stale.length+"개 (기준일이 35일을 넘음). 월 1회 공식 자료로 값을 고쳐 주세요."}));
+  if(!all.length)root.append(h("div",{class:"empty",text:"아직 카드가 없습니다. 공식 통계에서 확인한 값을 직접 입력해 첫 카드를 만들어 보세요."}));
+  var sl=slots(),open=Object.keys(sl).filter(function(k){return !store.mem.cards[k]});
+  if(open.length){root.append(h("div",{class:"card"},h("h3",{text:"레슨이 기다리는 카드"}),h("p",{class:"muted",text:"아래 카드를 채우면 해당 레슨 화면에 값이 나타납니다."}),
+    open.map(function(k){return h("div",{class:"row",style:"justify-content:space-between;margin:6px 0"},h("span",{text:sl[k].label+" (레슨 "+sl[k].lesson+")"}),h("button",{class:"chip",onclick:function(){ctx.go("market/new/"+k)}},"채우기"))})))}
+  all.forEach(function(c){root.append(h("div",{style:"margin:10px 0"},W.cardView(c),h("button",{class:"chip",style:"margin-top:6px",onclick:function(){ctx.go("market/edit/"+c.id)}},"수정")))});
+  root.append(h("div",{class:"note",text:"이 앱은 외부 사이트에서 값을 자동으로 가져오지 못합니다. 공식 자료에서 확인한 값을 입력하거나, Claude 대화에서 확인한 뒤 옮겨 적습니다. 상태는 직접 확인했으면 「확인됨」, 근거가 약하면 「추정」·「미확인」으로 둡니다."}))}
+function cardForm(root,ctx,c,isNew){
+  root.append(h("button",{class:"chip",onclick:function(){ctx.go("market")}},"‹ 목록"),h("h2",{style:"margin-top:12px",text:isNew?"새 데이터 카드":"데이터 카드 수정"}));
+  var f={};
+  function fld(k,label,type,hint){var i=h("input",{type:type||"text",id:"c-"+k});i.value=c[k]==null?"":c[k];f[k]=i;root.append(h("div",{class:"fld"},h("label",{for:"c-"+k,text:label}),hint?h("p",{class:"hint",text:hint}):null,i))}
+  fld("label","지표 이름 (예: 월간 아파트 거래량 · 서울)");fld("value","값");fld("unit","단위");fld("asOf","기준일","date","값이 가리키는 날짜입니다. 확인한 날이 아닙니다.");fld("source","출처","text","기관·페이지 이름을 적어 나중에 다시 확인할 수 있게 합니다.");
+  var sel=h("select",{id:"c-status"},ST.map(function(s){return h("option",{value:s[0],selected:c.status===s[0]?true:null},s[1])}));
+  root.append(h("div",{class:"fld"},h("label",{for:"c-status",text:"상태"}),sel),
+    h("div",{class:"fld"},h("label",{for:"c-note",text:"메모 (해석 말고 사실만)"}),(function(){var t=h("textarea",{id:"c-note"});t.value=c.note||"";f.note=t;return t})()));
+  root.append(h("div",{class:"row",style:"margin:14px 0"},
+    h("button",{class:"btn",onclick:function(){c.label=f.label.value.trim();if(!c.label){W.toast("지표 이름을 적어 주세요.");return}
+      c.value=f.value.value.trim();c.unit=f.unit.value.trim();c.asOf=f.asOf.value;c.source=f.source.value.trim();c.status=sel.value;c.note=f.note.value.trim();
+      if(c.status==="confirmed"&&(!c.source||!c.asOf)){W.toast("확인됨으로 두려면 출처와 기준일이 필요합니다.");return}
+      store.saveItem("cards",c);W.toast("저장했습니다.");ctx.go("market")}},"저장"),
+    isNew?null:W.twoTap("삭제","한 번 더 누르면 삭제됩니다",function(){store.delItem("cards",c.id);ctx.go("market")})))}
+W.feature({id:"market",label:"시장",icon:"📊",order:3,render:market});
+
+/* ---------- 판단: 월간 리뷰 · 결정문 · 진단 ---------- */
+function judge(root,ctx){
+  W.autoRefresh=true;
+  var preds=store.list("records","prediction"),due=preds.filter(function(p){return !p.data.res&&p.data.at&&p.data.at<=W.today()}),resd=preds.filter(function(p){return p.data.res});
+  root.append(h("h2",{style:"font-size:1.35rem",text:"판단"}),h("p",{class:"muted",text:"배운 것을 쓰고, 내 판단이 맞았는지 확인하는 곳입니다."}));
+  root.append(h("div",{class:"card"},h("h3",{text:"월간 리뷰와 예측 복기"}),
+    h("p",{class:"muted",text:"한 달에 한 번 지표를 보고 예측을 남기고, 1·3개월 뒤에 맞춰 봅니다."}),
+    due.length?h("div",{class:"note",text:"확인할 때가 된 예측 "+due.length+"개"}):h("p",{class:"muted",text:"지금 확인할 예측이 없습니다."}),
+    due.map(function(p){return h("button",{class:"rec",onclick:function(){ctx.go("records/edit/"+p.id)}},h("div",{class:"tt",text:p.data.ind}),h("div",{class:"meta",text:"예측: "+p.data.dir+" · 확신 "+p.data.conf+"% · 확인일 "+p.data.at}))}),
+    h("button",{class:"btn",onclick:function(){ctx.go("records/new/prediction")}},"+ 이번 달 예측 쓰기")));
+  if(resd.length){var hit=resd.filter(function(p){return p.data.res==="맞음"}).length,part=resd.filter(function(p){return p.data.res==="부분적으로 맞음"}).length;
+    var avg=Math.round(resd.reduce(function(a,p){return a+(+p.data.conf||0)},0)/resd.length);
+    root.append(h("div",{class:"card"},h("h3",{text:"지금까지의 복기"}),
+      h("div",{class:"two"},h("div",{class:"stat"},h("div",{class:"k",text:"확인한 예측"}),h("div",{class:"v",text:resd.length+"개"})),
+        h("div",{class:"stat"},h("div",{class:"k",text:"맞음(부분 포함)"}),h("div",{class:"v",text:(hit+part)+"개"}))),
+      h("p",{style:"margin:10px 0 0",text:"평균 확신도 "+avg+"% · 실제 적중 "+Math.round((hit+part*0.5)/resd.length*100)+"% (부분 맞음은 절반으로 계산)"}),
+      resd.length<5?h("p",{class:"muted",text:"표본이 5개 미만이라 자신감과 적중의 차이를 판단하기엔 이릅니다."}):null))}
+  root.append(h("div",{class:"card"},h("h3",{text:"결정문"}),h("p",{class:"muted",text:"선택·이유·가정·틀릴 조건·부부 의견을 한 장에 남깁니다."}),
+    h("div",{class:"row"},h("button",{class:"btn ghost",onclick:function(){ctx.go("records/new/decision")}},"+ 결정문 쓰기"),
+      h("span",{class:"muted",text:store.list("records","decision").length+"개 작성됨"}))));
+  root.append(h("div",{class:"card"},h("h3",{text:"AI 없이 푸는 진단"}),h("div",{class:"dcard"},h("span",{class:"badge u",text:"준비 중"}),
+    h("p",{style:"margin:6px 0 0",text:"처음(0-2)에 한 번, 이후 분기마다 같은 8과제를 AI 없이 풀어 성장을 확인합니다. 0-2 레슨과 함께 열립니다."}))))}
+W.feature({id:"judge",label:"판단",icon:"⚖️",order:4,render:judge});
+
+/* ---------- 도구: 재무 · 질문 보관함 · 설정 ---------- */
+function tools(root,ctx){
+  var r=ctx.route,sec=r[1]||"";
+  root.append(h("h2",{style:"font-size:1.35rem",text:"도구"}));
+  var sub=h("div",{class:"sub"});
+  [["","재무"],["qbox","질문 보관함"],["settings","설정"]].forEach(function(o){sub.append(h("button",{class:"pill","aria-pressed":String(sec===o[0]),onclick:function(){ctx.go("tools"+(o[0]?"/"+o[0]:""))}},o[1]))});
+  root.append(sub);
+  if(sec==="qbox")return qbox(root);
+  if(sec==="settings")return settings(root,ctx);
+  var st={};root.append(h("p",{class:"muted",text:"재무는 학습 내용이 아니라 바뀌는 입력값입니다. 값은 언제든 고치고, 레슨 본문에는 들어가지 않습니다."}),
+    W.widgets.loanCalc({id:"tools-loan",title:"월 상환 부담 계산"},{get:function(k){return st[k]},set:function(k,v){st[k]=v}}),
+    h("div",{class:"dcard"},h("span",{class:"badge u",text:"준비 중"}),h("p",{style:"margin:6px 0 0",text:"월 현금흐름·스트레스 테스트·매수 시점 비교는 13장(M13) 레슨과 함께 이 자리에 붙습니다."})))}
+function qbox(root){
+  var q=store.mem.qbox.slice().reverse();
+  if(!q.length)root.append(h("div",{class:"empty",text:"질문 보관함이 비어 있습니다. 레슨 중 궁금한 점을 적으면 여기에 쌓입니다."}));
+  q.forEach(function(x){var lesson=W.lessons[x.lesson];
+    root.append(h("div",{class:"card"},h("div",{class:"muted",text:(lesson?x.lesson+" "+lesson.title:x.lesson)+" · "+new Date(x.t).toLocaleDateString("ko-KR")}),
+      h("p",{style:"margin:6px 0",text:x.q}),x.a?h("div",{class:"good",text:x.a}):h("div",{class:"muted",text:"아직 답이 없습니다."}),
+      h("div",{class:"row",style:"margin-top:8px"},h("button",{class:"chip",onclick:function(){x.done=!x.done;store.saveMe("qbox");W.render()}},x.done?"해결됨 ✓ (되돌리기)":"해결됐어요"),
+        h("button",{class:"chip",onclick:function(){var i=store.mem.qbox.indexOf(x);if(i>=0)store.mem.qbox.splice(i,1);store.saveMe("qbox");W.render()}},"삭제"))))});
+  root.append(h("div",{class:"note",text:"여기에 쌓인 질문은 진도에 영향을 주지 않습니다. 월 1회 「우리 판단에 영향이 있나」로 골라 레슨에 넣을지 정합니다."}))}
+function settings(root,ctx){
+  var big=!!(store.mem.prefs&&store.mem.prefs.big);
+  root.append(h("div",{class:"card"},h("h3",{text:"저장 방식"}),h("p",{style:"margin:0",text:store.mode==="db"?"부부 공유 저장소에 저장됩니다. 진도·답변·질문은 본인만, 기록·데이터 카드·재무 입력은 둘이 함께 봅니다.":"이 기기에만 저장됩니다(부부 공유 저장소에 연결되지 않은 상태)."}),
+    h("p",{class:"muted",style:"margin:6px 0 0",text:"현재 사용자: "+store.me+(store.mode==="local"?"":" (계정으로 구분)")}),
+    store.mode==="local"?h("div",{class:"row",style:"margin-top:8px"},["찬","인선"].map(function(n){return h("button",{class:"chip",onclick:function(){store.setWho(n);W.render()},"aria-pressed":String(store.me===n)},n)})):null));
+  root.append(h("div",{class:"card"},h("h3",{text:"보기"}),h("button",{class:"chip","aria-pressed":String(big),onclick:function(){var b=!big;store.mem.prefs.big=b;store.saveMe("prefs");document.documentElement.style.setProperty("--fs",b?"20px":"17px");W.render()}},"글자 크게")));
+  var ta=h("textarea",{readonly:true,style:"min-height:120px",value:""});
+  root.append(h("div",{class:"card"},h("h3",{text:"내보내기"}),h("p",{class:"muted",text:"모든 기록과 진도를 텍스트로 꺼내 보관합니다. 저장소 문제에 대비해 가끔 복사해 두세요."}),
+    h("button",{class:"btn ghost",onclick:function(){ta.value=store.exportAll();ta.focus();ta.select();
+      var done=function(){W.toast("복사했습니다.")},fail=function(){W.toast("텍스트가 선택됐습니다. 길게 눌러 직접 복사해 주세요.")};
+      try{navigator.clipboard.writeText(ta.value).then(done,fail)}catch(e){fail()}}},"내보내기"),h("div",{class:"sp"}),ta));
+  if(store.mode==="local"){
+    var file=h("input",{type:"file",accept:".json,application/json",style:"display:none",onchange:function(e){
+      var f=e.target.files&&e.target.files[0];if(!f)return;
+      var rd=new FileReader();rd.onload=function(){try{
+        var d=JSON.parse(rd.result);if(!d||!d.mem||typeof d.mem!=="object")throw new Error("형식 오류");
+        var n=0;Object.keys(d.mem).forEach(function(k){
+          if(!(k in store.mem))return;
+          store.mem[k]=d.mem[k];n++;
+          var shared=(k==="settings"||k==="records"||k==="cards");
+          store.lsSet(store.key(k,shared),d.mem[k])});
+        W.toast("가져왔습니다 ("+n+"개 항목).");W.render()}catch(err){W.toast("이 파일은 가져올 수 없습니다.")}};
+      rd.readAsText(f);e.target.value=""}});
+    root.append(h("div",{class:"card"},h("h3",{text:"파일로 백업"}),
+      h("p",{class:"muted",text:"기록과 진도를 파일로 저장해 두면 폰을 바꾸거나 브라우저 데이터를 지워도 되살릴 수 있습니다. 한 달에 한 번쯤 받아 두세요."}),
+      h("div",{class:"row"},
+        h("button",{class:"btn ghost",onclick:function(){try{
+          var blob=new Blob([store.exportAll()],{type:"application/json"}),a=document.createElement("a");
+          a.href=URL.createObjectURL(blob);a.download="woorijip-"+store.me+"-"+W.today()+".json";document.body.append(a);a.click();a.remove();
+          W.toast("파일로 저장했습니다.")}catch(e){W.toast("이 환경에서는 파일 저장이 안 됩니다. 위 복사 기능을 쓰세요.")}}},"파일로 저장"),
+        h("button",{class:"btn ghost",onclick:function(){file.click()}},"파일에서 가져오기")),file));}
+  root.append(h("div",{class:"card"},h("h3",{text:"앱 정보"}),h("p",{class:"muted",style:"margin:0",text:"레슨 "+Object.keys(W.lessons).length+"개 제작됨 / 계획 "+W.CUR.length+"개 · 기록 유형 "+Object.keys(W.recordTypes).length+"개 · 메뉴 "+W.features.length+"개"})))}
+W.feature({id:"tools",label:"도구",icon:"🛠",order:5,render:tools});
+})();
+
+;
+"use strict";
+W.lesson({id:"0-1",title:"집 사는 일, 한 장으로 보기",
+  core:"집을 사는 일은 대략 다섯 단계다. 살 곳과 예산의 기준 정하기, 매물 보러 다니며 비교하기(임장), 계약서를 쓰고 계약금 내기, 남은 돈(잔금)을 내고 소유권 이전 등기하기, 입주. 돈은 보통 계약금과 잔금 두 번에 나뉘어 나가고, 대출은 보통 잔금 시점에 실행된다. 청약이나 세입자 낀 매수처럼 순서가 달라지는 경우가 있다.",
+  oneLine:"집 사는 일은 <b>기준 → 보러 다니기 → 계약 → 잔금·등기 → 입주</b> 다섯 단계이고, 돈은 계약금과 잔금으로 나뉘어 나갑니다.",
+  pieces:[
+  {title:"이해",mins:5,blocks:[
+    {t:"coach",html:"<p><b>집을 산다는 건 \"비싼 물건 하나 사는 일\"이 아니라, 몇 달에 걸쳐 여러 단계를 지나는 일입니다.</b></p><p>오늘은 그 전체 지도를 한 장으로 봅니다. 외우지 않아도 됩니다. 앞으로 배울 모든 것이 이 지도 어딘가에 붙습니다.</p>"},
+    {t:"terms",items:[["매물","팔려고 내놓은 집"],["임장","현장에 직접 가서 집과 동네를 보는 일"],["계약금","계약할 때 먼저 내는 돈"],["잔금","계약금 뒤에 남은 돈을 마지막에 치르는 것"],["등기","집의 주인이 내 이름이라고 공식 기록에 올리는 일"]]},
+    {t:"widget",name:"order",id:"ord1",title:"집 사는 순서를 맞춰 보세요",
+      prompt:"아래 다섯 칸을 <b>일어나는 순서대로</b> 눌러 보세요. 누른 순서대로 번호가 붙습니다. 틀려도 점수는 없습니다.",
+      items:["살 곳과 쓸 수 있는 돈의 기준 정하기","매물을 보러 다니며 비교하기(임장)","계약서를 쓰고 계약금 내기","남은 돈(잔금)을 내고 내 이름으로 등기하기","이사 들어가기"],seed:11,
+      done:"<b>맞습니다.</b> 다섯 단계입니다. 앞으로 이 앱에서 <b>기준(지역·단지·시장 레슨)</b>, <b>비교(임장)</b>, <b>계약(권리·계약·세금)</b>, <b>돈(대출·재무)</b>을 하나씩 배웁니다."},
+    {t:"coach",html:"<p>여기서 돈이 나가는 시점이 두 번인 것을 눈여겨보세요. <b>계약금</b>과 <b>잔금</b>입니다. 대출은 보통 잔금을 치르는 시점에 실행됩니다. 그래서 \"집값이 얼마냐\"만이 아니라 \"돈이 언제 필요하냐\"도 같이 봐야 합니다.</p>"}]},
+  {title:"확인",mins:4,blocks:[
+    {t:"mcq",id:"m1",q:"계약서를 쓰는 날, 보통 내는 돈은 무엇일까요?",opts:["집값 전액","계약금(집값의 일부)","대출 이자 전부","잔금 전부"],answer:1,
+      explain:"계약금은 집값의 일부를 먼저 내는 돈입니다. 정해진 값은 아니고 협의로 정하는데, 흔히 10% 안팎으로 하는 경우가 많습니다.",hint:"계약서를 쓰는 날은 \"집을 받는 날\"이 아닙니다. 남은 돈을 내는 날이 따로 있습니다."},
+    {t:"exceptions",title:"항상 이 순서일까요?",intro:"대부분의 일반 매매는 이 순서지만, 달라지는 경우가 있습니다. 눌러서 열어보세요.",
+      items:[["새 아파트를 청약으로 사는 경우","순서가 달라지고 돈이 나가는 횟수도 늘어납니다.","자세한 내용은 15장 취득 경로에서 배웁니다."],
+        ["세입자가 살고 있는 집을 사는 경우","잔금을 치러도 바로 이사 들어가지 못할 수 있습니다.","자세한 내용은 15장 \"세입자 낀 매수\"에서 배웁니다."]],
+      foot:"지금은 \"예외가 있다\"는 것만 알아 두면 충분합니다."}]},
+  {title:"정리",mins:3,blocks:[
+    {t:"teachback",id:"tb1",title:"내 말로 설명해 보세요",prompt:"친구가 \"집 사는 게 어떤 순서로 진행돼?\"라고 물었다고 생각하고, 두세 문장으로 설명해 보세요. 용어를 정확히 쓰지 않아도 됩니다.",
+      core:"집을 사는 일은 대략 다섯 단계다. 살 곳과 예산의 기준 정하기, 매물 보러 다니며 비교하기(임장), 계약서를 쓰고 계약금 내기, 남은 돈(잔금)을 내고 소유권 이전 등기하기, 입주. 돈은 보통 계약금과 잔금 두 번에 나뉘어 나가고, 대출은 보통 잔금 시점에 실행된다.",
+      keys:[["기준|예산|지역|돈","기준 정하기"],["보러|임장|매물|비교","보러 다니기"],["계약|계약금","계약"],["잔금|등기|소유권|입주|이사","잔금·등기"]]},
+    {t:"wrap",principles:["집 사는 일은 <b>기준 → 보러 다니기 → 계약 → 잔금·등기 → 입주</b> 다섯 단계입니다.","돈은 <b>계약금과 잔금</b>으로 나뉘어 나가고, 대출은 보통 잔금 때 실행됩니다.","청약이나 세입자 낀 매수처럼 순서가 달라지는 경우가 있습니다."],
+      oneLine:"집 사는 일은 <b>기준 → 보러 다니기 → 계약 → 잔금·등기 → 입주</b> 다섯 단계이고, 돈은 계약금과 잔금으로 나뉘어 나갑니다.",foot:"이 지도는 앞으로 계속 다시 돌아옵니다.",next:"0-2 내 출발점 지도 그리기"}]}
+  ]});
+
+;
+"use strict";
+W.lesson({id:"0-2",title:"내 출발점 지도 그리기",
+  core:"공부를 시작하기 전에 지금 아는 것과 모르는 것을 스스로 표시해 두면, 어디서 얼마나 늘었는지 나중에 같은 지도로 비교할 수 있다. 이것은 점수가 아니라 출발점이다. 처음 들어보는 개념이 많은 것은 정상이고, 그 구간이 가장 빨리 늘어난다. 걱정이나 궁금함은 대출, 지역, 가격, 계약·권리, 세금 같은 영역으로 나뉘고 앞으로 각각 따로 배운다.",
+  oneLine:"지금 모르는 게 많은 건 문제가 아니라 <b>출발점</b>이고, 석 달 뒤 같은 지도로 다시 그려서 얼마나 늘었는지 봅니다.",
+  pieces:[
+  {title:"이해",mins:4,blocks:[
+    {t:"coach",html:"<p><b>시험이 아닙니다. 점수도 없습니다.</b></p><p>공부를 시작하기 전에 지금 어디에 서 있는지 먼저 표시해 둡니다. 석 달 뒤에 <b>같은 지도</b>를 다시 그려서 달라진 부분을 직접 보기 위해서입니다.</p><p>아래 여덟 개 중 모르는 게 대부분이어도 괜찮습니다. 솔직하게 누를수록 나중에 더 크게 늘어난 게 보입니다.</p>"},
+    {t:"widget",name:"selfmap",id:"sm1",title:"여덟 가지, 지금 나는?",
+      prompt:"각 항목에 지금 내 상태를 눌러 표시하세요. 검색하지 말고 <b>지금 아는 만큼</b>만요.",
+      items:[["전세와 월세는 뭐가 다른가","돈이 어디로 가고, 나중에 어떻게 되는지"],
+        ["계약금과 잔금은 언제 내나","집 살 때 돈이 나가는 시점"],
+        ["등기부등본은 무엇을 보여주나","집의 주인과 빚이 적힌 문서"],
+        ["LTV와 DSR은 무엇인가","대출을 얼마까지 받을 수 있는지 정하는 기준"],
+        ["청약은 어떻게 돌아가나","새 아파트를 사는 또 다른 길"],
+        ["전세가율과 갭은 무엇인가","집값과 전세금의 관계"],
+        ["취득세와 양도세는 언제 내나","사고팔 때 나가는 세금"],
+        ["실거래가와 호가는 뭐가 다른가","진짜 거래된 가격과 부르는 가격"]]}]},
+  {title:"확인",mins:3,blocks:[
+    {t:"coach",html:"<p>방금 표시한 여덟 가지는 <b>앞으로 이 앱에서 전부 다룹니다.</b> 지금 \"처음 들어봄\"이 많아도, 하나씩 순서대로 만나게 됩니다. 한꺼번에 알 필요는 없습니다.</p><p>이제 다른 질문입니다. 지금 <b>집 사는 일에서 제일 걱정되거나 궁금한 것</b> 하나만 적어 주세요. 그 걱정이 어느 레슨에서 풀리는지 알려드립니다.</p>"},
+    {t:"teachback",id:"tb1",title:"제일 걱정되는 한 가지",prompt:"집 사는 일에서 지금 가장 걱정되거나 궁금한 것을 한두 문장으로 적어 보세요. 정확한 용어가 아니어도 됩니다.",
+      placeholder:"예: 대출을 얼마나 받아야 안전한지 모르겠어요",
+      core:"학습자의 걱정을 대출·금리, 지역 고르기, 가격 판단, 계약·권리(전세 포함), 세금 중 어느 영역에 속하는지 분류해서 알려주고, 그 영역은 앞으로 별도 레슨에서 배우게 된다는 점을 안내한다. 정답을 길게 설명하지 말고 어느 영역인지만 알려준다.",
+      keys:[["대출|금리|이자|한도|DSR|LTV","돈·대출"],["지역|동네|어디|입지|학군","지역 고르기"],["가격|비싸|오를|떨어|고점|시세","가격 판단"],["계약|사기|등기|전세|월세|권리","계약·권리"],["세금|취득세|양도|종부세","세금"]]}]},
+  {title:"정리",mins:3,blocks:[
+    {t:"wrap",principles:["지금 모르는 게 많은 건 문제가 아니라 <b>출발점</b>입니다.","이 지도는 점수가 아니라 <b>석 달 뒤 비교</b>를 위한 기준선입니다.","걱정은 <b>돈·지역·가격·계약·세금</b>으로 나뉘고, 각각 따로 배웁니다."],
+      oneLine:"지금 모르는 게 많은 건 문제가 아니라 <b>출발점</b>이고, 석 달 뒤 같은 지도로 다시 그려서 얼마나 늘었는지 봅니다.",foot:"이 지도는 저장되어 있어서, 나중에 이 레슨을 다시 열면 그대로 보입니다.",next:"0-3 매매·전세·월세"}]}
+  ]});
+
+;
+"use strict";
+W.lesson({id:"0-3",title:"매매·전세·월세",
+  core:"같은 집을 쓰는 방식은 세 가지다. 매매는 집을 사서 내 소유로 하는 것이고 집값만큼의 돈이 필요하다. 전세는 큰 보증금을 집주인에게 맡기고 월세 없이 살다가 계약이 끝나면 보증금을 그대로 돌려받는 것이다. 월세는 작은 보증금을 맡기고 다달이 월세를 내는 것으로, 낸 월세는 돌아오지 않는다. 전세는 돈이 사라지는 게 아니라 묶이는 것이고, 돌려받으려면 집주인이 보증금을 줄 수 있어야 한다. 집값에서 전세금을 뺀 차이가 갭이고, 전세금이 집값에서 차지하는 비율이 전세가율이다.",
+  oneLine:"전세는 돈이 <b>사라지는 게 아니라 묶이는 것</b>이고, 돌려받을 수 있느냐는 집주인과 집값에 달려 있습니다.",
+  pieces:[
+  {title:"이해",mins:6,blocks:[
+    {t:"coach",html:"<p><b>같은 집을 쓰는 방법은 세 가지입니다.</b> 사서 내 집으로 쓰거나(매매), 큰 보증금을 맡기고 쓰거나(전세), 작은 보증금에 다달이 돈을 내고 쓰거나(월세).</p><p>가장 헷갈리는 건 전세입니다. 월세가 없으니 공짜처럼 보이는데, <b>돈이 나가는 게 아니라 묶이는 것</b>입니다.</p>"},
+    {t:"terms",items:[["보증금","집주인에게 맡겨 두는 돈. 계약이 끝나면 돌려받음"],["전세","큰 보증금만 맡기고 월세는 안 내는 방식"],["월세","보증금에 더해 다달이 내는 돈"],["전세가율","전세금이 집값의 몇 %인지"],["갭","집값에서 전세금을 뺀 차이"]]},
+    {t:"widget",name:"threeWays",id:"tw1",title:"같은 집, 세 가지 방식",
+      prompt:"슬라이더를 움직여 보세요. 집값을 바꾸고, <b>전세가율을 올려 보면</b> 갭이 어떻게 변하는지 보세요."},
+    {t:"alt",id:"alt1",label:"전세가 왜 돈이 묶이는 건지 모르겠어요",
+      html:"<p>친구에게 <b>5억을 2년 동안 맡겨 둔다</b>고 생각해 보세요. 그 친구 집에 살게 해주는 대신, 2년 뒤에 5억을 그대로 돌려받습니다.</p><p>내 돈은 사라지지 않았지만 <b>2년 동안은 내가 쓸 수 없습니다.</b> 그게 \"묶인다\"입니다. 대신 그 2년 동안 월세는 안 냅니다. 이 친구가 2년 뒤에 5억을 줄 수 없다면? 그게 전세의 가장 큰 위험입니다.</p>"}]},
+  {title:"확인",mins:4,blocks:[
+    {t:"mcq",id:"m1",q:"전세로 5억을 맡기고 2년을 살았습니다. 계약이 끝날 때 어떻게 되는 게 원칙일까요?",opts:["5억은 돌려받지 못한다","5억을 그대로 돌려받는다","5억에서 2년치 월세를 뺀 돈을 돌려받는다","집값 상승분까지 돌려받는다"],answer:1,
+      explain:"전세 보증금은 계약이 끝나면 그대로 돌려받는 것이 원칙입니다. 월세와 가장 다른 점입니다. 월세로 낸 돈은 돌아오지 않습니다.",hint:"전세는 \"쓰는 돈\"이 아니라 \"맡기는 돈\"입니다. 월세와 비교해 보세요."},
+    {t:"mcq",id:"m2",title:"한 번 더",q:"전세가율이 높다는 것은 어떤 뜻일까요?",opts:["전세금이 집값에 가깝다","전세금이 집값보다 훨씬 낮다","월세가 비싸다","집값이 곧 오른다는 뜻이다"],answer:0,
+      explain:"전세가율은 전세금 ÷ 집값입니다. 높으면 전세금이 집값에 가깝다는 뜻이고, 이때 갭이 작아져서 적은 현금으로 전세 낀 매수가 가능해집니다. 그만큼 집값이 조금만 흔들려도 전세금을 돌려주기 어려워질 수 있습니다. 집값이 오른다는 뜻은 아닙니다.",hint:"공식은 전세금 ÷ 집값입니다. 숫자가 커지면 두 값이 가까워집니다."},
+    {t:"exceptions",title:"이 셋만 있는 건 아닙니다",intro:"현실에는 섞인 형태가 많습니다. 눌러서 열어보세요.",
+      items:[["반전세는 뭔가요?","보증금도 꽤 있고 월세도 내는 혼합형입니다. 전세와 월세의 중간입니다.","\"전월세 전환율\"로 두 방식을 오갈 때 환산합니다."],
+        ["전세 보증금을 못 돌려받는 일이 정말 있나요?","있습니다. 집값이 내려가거나 집주인이 돈이 없을 때 생깁니다.","권리와 계약 장에서 확인하는 방법과 보호 장치를 배웁니다."]],
+      foot:"지금은 \"세 방식과 그 섞인 형태가 있다\"만 알면 충분합니다."},
+    {t:"datacard",title:"실제 시장에서는?",label:"서울 아파트 전세가율",cardId:"kr-jeonse-ratio",
+      html:"<p>위 슬라이더의 70%는 <b>예시</b>입니다. 실제 값은 지역과 시기마다 다르고, 확인한 값만 이 카드에 들어옵니다.</p>"}]},
+  {title:"정리",mins:3,blocks:[
+    {t:"teachback",id:"tb1",title:"내 말로 설명해 보세요",prompt:"친구가 \"전세는 월세가 없으니까 그냥 공짜로 사는 거 아냐?\"라고 물었습니다. 어떻게 답하겠어요?",
+      core:"전세는 공짜가 아니라 큰 보증금을 맡기는 것이다. 월세를 안 내는 대신 그 돈이 계약 기간 동안 묶여 내가 다른 데 쓰지 못한다. 계약이 끝나면 보증금은 그대로 돌려받는 것이 원칙이지만, 집주인이 줄 수 있어야 한다. 월세는 낸 돈이 돌아오지 않는다는 점이 다르다.",
+      keys:[["보증금|맡기|맡긴","보증금을 맡기는 것"],["묶|못 쓰|쓰지 못|기회","돈이 묶임"],["돌려|반환|돌아","돌려받음"],["월세.*(안|없)|(안|없).*월세","월세와 비교"]]},
+    {t:"wrap",principles:["매매는 <b>소유</b>, 전세는 <b>큰 보증금을 맡김</b>, 월세는 <b>작은 보증금 + 다달이 지출</b>입니다.","전세는 돈이 사라지는 게 아니라 <b>묶이는 것</b>이고, 돌려받을 수 있느냐가 위험의 핵심입니다.","갭은 <b>집값 − 전세금</b>, 전세가율은 <b>전세금 ÷ 집값</b>입니다."],
+      oneLine:"전세는 돈이 <b>사라지는 게 아니라 묶이는 것</b>이고, 돌려받을 수 있느냐는 집주인과 집값에 달려 있습니다.",foot:"전세 보증금을 지키는 방법은 권리·계약 장에서 따로 배웁니다.",next:"0-4 평·㎡·층·세대수 읽기"}]}
+  ]});
+
+;
+"use strict";
+W.lesson({id:"0-4",title:"평·㎡·층·세대수 읽기",
+  core:"매물 정보의 숫자는 크기, 위치, 규모를 말한다. 1평은 약 3.3㎡이고, 흔히 말하는 '34평'은 분양면적(공급면적)이어서 실제 방 안에서 쓰는 전용면적은 그보다 작다. 같은 평수여도 전용면적이 다를 수 있다. 층은 조망과 소음에 영향을 주고, 세대수는 단지 규모를 뜻하며 관리비와 상권, 거래의 활발함과 연결된다.",
+  oneLine:"'평수'는 보통 <b>공급면적</b>이고, 실제 내가 쓰는 크기는 <b>전용면적</b>이라 둘을 구분해서 읽어야 합니다.",
+  pieces:[
+  {title:"이해",mins:5,blocks:[
+    {t:"coach",html:"<p>매물 광고에는 숫자가 빽빽합니다. <b>84㎡, 34평, 12층, 1,200세대.</b> 전부 같은 크기를 말하는 게 아닙니다. 오늘은 이 숫자들이 각각 무엇을 말하는지만 읽을 줄 알면 됩니다.</p>"},
+    {t:"terms",items:[["1평","약 3.3㎡"],["공급면적","현관 밖 계단·복도 같은 공용 부분까지 나눠 더한 면적. 흔히 \"평수\"라고 부르는 것"],["전용면적","집 안에서 실제로 쓰는 면적"],["세대수","단지에 사는 집의 수"]]},
+    {t:"widget",name:"areaConv",id:"ac1",title:"㎡를 평으로 바꿔 보세요",prompt:"전용면적과 공급면적은 다릅니다. 숫자를 바꿔 보세요."},
+    {t:"alt",id:"alt1",label:"왜 같은 34평인데 집 크기가 다른가요?",html:"<p>'34평'은 보통 <b>공급면적</b> 기준입니다. 여기에는 우리 집 안이 아닌 공용 부분이 일부 섞여 있습니다.</p><p>그래서 같은 34평이어도 구조에 따라 전용면적이 다를 수 있습니다. 집 크기를 비교할 때는 <b>전용면적끼리</b> 비교하는 게 정확합니다.</p>"}]},
+  {title:"확인",mins:4,blocks:[
+    {t:"mcq",id:"m1",q:"매물에 '84㎡'라고 적혀 있습니다. 이 숫자는 대개 무엇일까요?",opts:["전용면적","집값","층수","세대수"],answer:0,
+      explain:"84㎡는 흔히 전용면적을 뜻하는 숫자입니다. 다만 광고마다 기준이 다를 수 있어서, 공급면적인지 전용면적인지 반드시 확인합니다. 이 84㎡가 보통 \"34평형\"으로 불립니다.",hint:"㎡로 표시된 숫자는 집 안에서 실제로 쓰는 면적인 경우가 많습니다. 평수는 공급면적 기준입니다."},
+    {t:"exceptions",title:"숫자만으로는 모르는 것",intro:"눌러서 열어보세요.",
+      items:[["층이 높으면 무조건 좋은가요?","조망은 좋지만 엘리베이터 대기, 층간 거리 등 단점도 있습니다. 취향과 가족 구성에 따라 다릅니다.","단지·동 분석 레슨에서 다룹니다."],
+        ["세대수가 많으면 좋은가요?","보통 거래가 활발하고 상가·학교 등 인프라가 따라오는 편이지만, 단지 안 혼잡과 관리비 구조는 따로 봐야 합니다.","단지 분석 레슨에서 다룹니다."]]}]},
+  {title:"정리",mins:3,blocks:[
+    {t:"teachback",id:"tb1",title:"내 말로 설명해 보세요",prompt:"친구가 \"34평이랑 84㎡랑 같은 거야?\"라고 물었습니다. 어떻게 답하겠어요?",
+      core:"34평형은 보통 공급면적 기준 이름이고, 84㎡는 전용면적 숫자인 경우가 많다. 둘은 같은 집을 서로 다른 기준으로 부르는 것이다. 공급면적에는 공용 부분이 일부 섞여 있어서 실제로 집 안에서 쓰는 면적은 전용면적이다. 비교할 때는 전용면적끼리 비교해야 정확하다.",
+      keys:[["공급","공급면적"],["전용","전용면적"],["같은|다른|기준","기준이 다름"],["공용|복도|계단","공용 부분"]]},
+    {t:"wrap",principles:["1평은 약 <b>3.3㎡</b>입니다.","평수는 보통 <b>공급면적</b>, 실제로 쓰는 크기는 <b>전용면적</b>입니다.","비교할 때는 <b>전용면적끼리</b> 비교합니다."],
+      oneLine:"'평수'는 보통 <b>공급면적</b>이고, 실제 내가 쓰는 크기는 <b>전용면적</b>이라 둘을 구분해서 읽어야 합니다.",foot:"광고마다 기준이 다를 수 있으니 항상 어느 면적인지 확인합니다.",next:"0-5 실거래가 직접 찾기"}]}
+  ]});
+
+;
+"use strict";
+W.lesson({id:"0-5",title:"실거래가 직접 찾기",
+  core:"집값에는 두 종류가 있다. 호가는 집주인이 팔고 싶어서 부르는 가격이고, 실거래가는 실제로 계약이 이뤄진 뒤 신고된 가격이다. 부동산 거래는 계약 후 일정 기간 안에 신고하게 되어 있어서 실거래가에는 시차가 있다. 실거래가는 국토교통부 실거래가 공개시스템과 이를 보여주는 여러 앱에서 볼 수 있다. 호가와 실거래가의 차이는 시장 분위기를 읽는 단서가 된다.",
+  oneLine:"집값은 <b>부르는 값(호가)</b>과 <b>거래된 값(실거래가)</b>이 다르고, 판단의 기준은 실거래가입니다.",
+  pieces:[
+  {title:"이해",mins:6,blocks:[
+    {t:"coach",html:"<p><b>집값이 얼마인가요?</b>라는 질문에는 답이 두 개 있습니다. 집주인이 <b>부르는 값</b>과, 실제로 <b>거래된 값</b>입니다. 둘은 자주 다릅니다.</p><p>우리는 앞으로 판단할 때 거래된 값을 기준으로 삼습니다.</p>"},
+    {t:"terms",items:[["호가","집주인이 팔려고 부르는 가격"],["실거래가","실제로 계약이 이뤄지고 신고된 가격"],["신고","거래한 뒤 정해진 기간 안에 관청에 알리는 것"],["시차","거래된 시점과 가격이 공개되는 시점의 차이"]]},
+    {t:"widget",name:"order",id:"ord1",title:"실거래가 확인 순서",prompt:"관심 있는 단지의 실제 거래 가격을 찾는 순서를 <b>순서대로</b> 눌러 보세요.",
+      items:["확인하고 싶은 단지와 면적을 정한다","실거래가를 보여주는 공식 서비스나 앱에서 단지를 검색한다","같은 면적 거래만 골라서 최근 거래 날짜와 가격을 본다","호가와 비교해서 차이를 메모한다"],seed:7,
+      done:"<b>맞습니다.</b> 핵심은 3번입니다. <b>같은 면적끼리만 비교</b>해야 의미가 있습니다."},
+    {t:"datacard",title:"내가 직접 확인한 거래",label:"관심 단지 최근 실거래가",cardId:"kr-tx-sample",
+      html:"<p>시장 탭에서 직접 찾은 거래를 카드로 남겨 보세요. 값, 기준일, 출처를 적습니다.</p>"}]},
+  {title:"확인",mins:5,blocks:[
+    {t:"mcq",id:"m1",q:"같은 단지, 같은 면적인데 호가가 실거래가보다 훨씬 높습니다. 이것이 의미할 수 있는 것은?",opts:["집이 곧 반드시 그 값에 팔린다","집주인은 높게 부르지만 실제 거래는 그보다 낮을 수 있다","실거래가가 틀렸다","호가가 항상 맞다"],answer:1,
+      explain:"호가는 희망 가격이라 실제 거래보다 높은 경우가 많습니다. 그 차이를 확인하는 것이 시장 분위기를 읽는 첫걸음입니다. 다만 거래가 많지 않으면 한두 건으로 판단하면 안 됩니다.",hint:"호가는 팔고 싶은 사람이 부르는 값입니다."},
+    {t:"exceptions",title:"실거래가를 볼 때 주의할 점",intro:"눌러서 열어보세요.",
+      items:[["최근 거래가 한 건뿐이면요?","한두 건으로 단정하면 위험합니다. 층, 동, 거래 시점에 따라 값이 다를 수 있습니다.","가격 판단 레슨에서 다룹니다."],
+        ["신고 전 거래는요?","거래 직후에는 아직 공개되지 않을 수 있어서 가장 최근 시장이 보이지 않을 수 있습니다.","그래서 호가도 함께 봅니다."]]}]},
+  {title:"정리",mins:4,blocks:[
+    {t:"teachback",id:"tb1",title:"내 말로 설명해 보세요",prompt:"친구가 \"인터넷에 올라온 가격이 곧 그 집 가격 아냐?\"라고 물었습니다. 호가와 실거래가를 써서 답해 보세요.",
+      core:"인터넷 매물에 올라온 가격은 호가, 즉 집주인이 팔고 싶어서 부르는 가격이다. 실제로 거래된 가격은 실거래가이고 국토교통부 실거래가 공개시스템 등에서 볼 수 있다. 둘은 다를 수 있고, 판단할 때는 같은 면적끼리 실거래가를 기준으로 삼는다.",
+      keys:[["호가|부르","호가"],["실거래|거래된|신고","실거래가"],["다르|차이","두 값의 차이"],["같은 면적|같은 평형|전용","같은 면적 비교"]]},
+    {t:"wrap",principles:["호가는 <b>부르는 값</b>, 실거래가는 <b>거래된 값</b>입니다.","판단은 <b>같은 면적끼리</b> 실거래가로 합니다.","거래 한두 건으로 <b>단정하지 않습니다</b>."],
+      oneLine:"집값은 <b>부르는 값(호가)</b>과 <b>거래된 값(실거래가)</b>이 다르고, 판단의 기준은 실거래가입니다.",foot:"실거래가의 신고 시차와 조회 방법은 달라질 수 있으니, 실제 조회 서비스에서 최신 안내를 확인하세요.",next:"0-6 집값을 움직이는 네 가지 레버"}]}
+  ]});
+
+;
+"use strict";
+W.lesson({id:"0-6",title:"집값을 움직이는 네 가지 레버",
+  core:"집값은 크게 네 가지 힘이 만든다. 금리(빌리는 비용), 공급(새로 지어지는 집의 양), 수요(집을 사려는 사람의 수와 능력), 심리(앞으로 오를 것인지에 대한 기대). 네 개는 서로 영향을 주고받고, 한 가지만으로는 설명이 안 된다. 금리가 내려가면 수요가 늘 수 있지만, 공급이 많이 풀리거나 심리가 얼어 있으면 효과가 달라진다.",
+  oneLine:"집값은 <b>금리·공급·수요·심리</b> 네 가지가 함께 만들고, 하나만 보고 단정하면 틀립니다.",
+  pieces:[
+  {title:"이해",mins:6,blocks:[
+    {t:"coach",html:"<p><b>집값은 왜 오르고 내릴까요?</b> 정답은 하나가 아닙니다. 크게 네 개의 레버가 있고, 서로 얽혀 있습니다.</p><p>오늘은 네 개 이름과 방향만 익힙니다. 각각은 뒤에서 하나씩 깊이 배웁니다.</p>"},
+    {t:"terms",items:[["금리","돈을 빌리는 값. 낮으면 사기 쉬워짐"],["공급","새로 지어져 시장에 나오는 집의 양"],["수요","집을 사려는 사람과 그들이 쓸 수 있는 돈"],["심리","앞으로 오를지 내릴지에 대한 사람들의 기대"]]},
+    {t:"widget",name:"leverSort",id:"ls1",title:"어느 레버일까요?",prompt:"아래 상황이 <b>네 레버 중 무엇</b>인지 골라 보세요.",
+      cases:[["한국은행이 기준금리를 내렸다","금리"],["내년에 입주할 새 아파트가 대규모로 나온다","공급"],["신혼부부와 1인 가구가 늘고 있다","수요"],["사람들이 \"지금 안 사면 더 오른다\"고 믿는다","심리"]],
+      options:["금리","공급","수요","심리"],done:"<b>잘하셨습니다.</b> 실제로는 한 사건이 여러 레버를 동시에 움직이기도 합니다."}]},
+  {title:"확인",mins:5,blocks:[
+    {t:"mcq",id:"m1",q:"금리가 내렸는데 집값이 오르지 않았습니다. 가장 적절한 해석은?",opts:["금리는 집값과 무관하다","다른 레버(공급, 수요, 심리)가 금리 효과를 상쇄했을 수 있다","경제학이 틀렸다","집값은 금리와 반대로만 움직인다"],answer:1,
+      explain:"레버는 동시에 움직입니다. 금리가 내려도 공급이 급증하거나 심리가 얼어 있으면 효과가 약해질 수 있습니다. 그래서 한 가지 지표로 단정하지 않습니다.",hint:"네 개가 동시에 움직입니다."},
+    {t:"exceptions",title:"레버 말고도 있습니다",intro:"눌러서 열어보세요.",
+      items:[["정부 정책은요?","대출 규제, 세금, 공급 정책은 위 레버들을 움직이는 외부 힘입니다.","정책 장에서 날짜·출처와 함께 다룹니다."],
+        ["지역마다 다른가요?","네. 같은 금리 아래서도 지역별 공급과 수요가 달라 값이 다르게 움직입니다.","지역 분석 레슨에서 다룹니다."]]}]},
+  {title:"정리",mins:4,blocks:[
+    {t:"teachback",id:"tb1",title:"내 말로 설명해 보세요",prompt:"친구가 \"금리만 내리면 집값 오르는 거 아냐?\"라고 물었습니다. 네 레버를 써서 답해 보세요.",
+      core:"집값은 금리, 공급, 수요, 심리 네 가지가 함께 만든다. 금리가 내리면 수요가 늘 수 있지만, 공급이 많이 풀리거나 심리가 얼어 있으면 효과가 약해질 수 있다. 한 가지로 단정하지 않고 네 가지를 함께 본다.",
+      keys:[["금리","금리"],["공급|입주|새 아파트","공급"],["수요|사려는","수요"],["심리|기대|분위기","심리"]]},
+    {t:"wrap",principles:["집값은 <b>금리·공급·수요·심리</b>가 함께 만듭니다.","레버는 <b>동시에</b> 움직이고 서로 영향을 줍니다.","하나만 보고 <b>단정하지 않습니다</b>."],
+      oneLine:"집값은 <b>금리·공급·수요·심리</b> 네 가지가 함께 만들고, 하나만 보고 단정하면 틀립니다.",foot:"이 네 레버는 가격·금리·공급 장에서 각각 깊이 배웁니다.",next:"0-7 대출 한 줄 이해"}]}
+  ]});
+
+;
+"use strict";
+W.lesson({id:"0-7",title:"대출 한 줄 이해",
+  core:"대출은 돈을 빌리고, 빌린 돈에 대한 이자를 더해서 나눠 갚는 것이다. 이자는 돈을 빌려 쓰는 값이다. 금리가 높을수록 같은 금액을 빌려도 다달이 갚는 돈이 늘어난다. 집 살 때는 집값 전부를 내 돈으로 내지 않고, 일부를 대출로 채우는 경우가 많다. 얼마까지 빌릴 수 있는지는 정해진 기준과 소득에 따라 달라지고, 그 기준은 뒤에서 배운다.",
+  oneLine:"대출은 <b>빌린 돈 + 이자</b>를 나눠 갚는 것이고, 금리가 오르면 다달이 갚는 돈이 늘어납니다.",
+  pieces:[
+  {title:"이해",mins:5,blocks:[
+    {t:"coach",html:"<p>대출은 어렵지 않습니다. <b>돈을 빌리고, 빌린 값(이자)까지 더해서 나눠 갚는 것</b>입니다.</p><p>오늘은 \"금리가 오르면 내 부담이 얼마나 달라지는지\"만 눈으로 봅니다.</p>"},
+    {t:"terms",items:[["대출","돈을 빌리는 것"],["이자","빌린 돈에 붙는 사용료"],["금리","이자의 비율. 연 몇 %"],["원리금","원금(빌린 돈)과 이자를 합친 갚는 돈"]]},
+    {t:"widget",name:"loanCalc",id:"lc1",title:"내가 직접 움직여 보면",intro:"빌리는 금액과 금리를 움직여 보세요. 금리가 오르면 월 부담이 어떻게 달라지나요?"}]},
+  {title:"확인",mins:4,blocks:[
+    {t:"mcq",id:"m1",q:"같은 금액을 빌렸는데 금리가 올랐습니다. 다달이 갚는 돈은 어떻게 될까요?",opts:["그대로","줄어든다","늘어난다","없어진다"],answer:2,
+      explain:"금리는 빌린 값의 비율이라, 오르면 같은 돈을 빌려도 이자가 늘어서 다달이 갚는 돈이 늘어납니다.",hint:"금리는 이자의 비율입니다."},
+    {t:"exceptions",title:"더 알아둘 것",intro:"눌러서 열어보세요.",
+      items:[["고정금리와 변동금리는요?","고정은 금리가 정해져 유지되고, 변동은 시장에 따라 바뀝니다. 선택에 따라 위험이 달라집니다.","대출 장에서 배웁니다."],
+        ["얼마까지 빌릴 수 있나요?","집값, 소득, 기존 대출 등에 따라 정해진 기준이 있고, 시기마다 바뀝니다.","대출 장에서 날짜·출처가 있는 정책 카드로 확인합니다."]]}]},
+  {title:"정리",mins:3,blocks:[
+    {t:"teachback",id:"tb1",title:"내 말로 설명해 보세요",prompt:"친구가 \"3억 빌리면 3억만 갚으면 되는 거 아냐?\"라고 물었습니다. 어떻게 답하겠어요?",
+      core:"대출은 빌린 돈 원금에 이자를 더해서 갚는 것이다. 이자는 돈을 빌려 쓰는 값이라 3억을 빌리면 3억보다 더 갚게 된다. 금리가 높을수록 이자가 늘어서 다달이 갚는 돈이 커진다.",
+      keys:[["이자","이자"],["원금|빌린","원금"],["더 갚|보다 많","더 갚음"],["금리|높|오르","금리 영향"]]},
+    {t:"wrap",principles:["대출은 <b>원금 + 이자</b>를 나눠 갚는 것입니다.","금리가 오르면 <b>다달이 갚는 돈</b>이 늘어납니다.","얼마까지 빌릴 수 있는지는 <b>기준과 소득</b>에 따라 달라집니다."],
+      oneLine:"대출은 <b>빌린 돈 + 이자</b>를 나눠 갚는 것이고, 금리가 오르면 다달이 갚는 돈이 늘어납니다.",foot:"대출 기준과 상품은 뒤의 대출 장에서 자세히 배웁니다.",next:"1-1 가격은 어떻게 정해지나"}]}
+  ]});
+
+;
+"use strict";
+W.lesson({id:"1-3",title:"유효수요",
+  core:"유효수요는 사고 싶은 마음과 살 수 있는 능력(자기 돈과 빌릴 수 있는 돈)을 모두 가진 수요다. 대출 규제 완화는 살 수 있는 사람 수를 늘려 유효수요를 키울 수 있다. 그래도 가격이 안 오를 수 있는 경로는 공급 증가, 파는 사람이 가격을 올리지 않는 행동, 하락 기대로 인한 구매 지연, 금리 상승으로 월 부담이 커져 빌릴 수 있는 금액이 줄어드는 경우다.",
+  oneLine:"집값에 힘을 주는 건 <b>사고 싶은 사람</b>이 아니라 <b>살 수 있는 사람(유효수요)</b>입니다.",
+  pieces:[
+  {title:"이해",mins:8,blocks:[
+    {t:"coach",html:"<p><b>오늘은 \"대출 규제가 바뀔 때 왜 집값 뉴스가 나오는지\"를 스스로 설명할 수 있게 되는 날입니다.</b></p><p>약 25분이고, 세 조각으로 나눠서 해도 됩니다. 중간에 끊어도 그 자리가 저장됩니다.</p>"},
+    {t:"terms",items:[["유효수요","사고 싶은 마음과 살 수 있는 능력을 둘 다 가진 수요"],["LTV","집값의 몇 %까지 빌려주나"],["DSR","1년 소득 중 원리금으로 쓸 수 있는 상한"]]},
+    {t:"coach",html:"<p><b>내 집 마련이 어려운 건, 집값이 비싸서일까요 아니면 \"살 수 있는 사람\"이 적어서일까요?</b></p><p>뉴스에서 \"대출 규제 완화로 집값 들썩\"이라는 말을 본 적 있을 겁니다. 집을 사고 싶어 하는 사람 수는 하루아침에 바뀌지 않는데, 왜 규제가 바뀌면 집값 이야기가 나올까요? 아래 그림으로 직접 따라가 봅니다.</p>"},
+    {t:"widget",name:"dots",id:"dots"},
+    {t:"coach",html:"<p><b>유효수요 = 사고 싶은 마음 + 살 수 있는 능력</b></p><p>살 수 있는 능력은 내 돈만이 아니라 <b>빌릴 수 있는 돈</b>까지 합친 것입니다. 마음만 있고 돈이 없으면 가격에 힘을 주지 못합니다. 그래서 대출 규제는 \"사고 싶은 사람\"이 아니라 \"살 수 있는 사람\"의 수를 바꾸는 장치입니다.</p>"},
+    {t:"html",html:"<div class=\"card\"><svg viewBox=\"0 0 400 190\" width=\"100%\" role=\"img\" aria-label=\"사고 싶은 마음과 살 수 있는 능력이 겹친 부분이 유효수요\"><circle cx=\"150\" cy=\"95\" r=\"75\" fill=\"var(--dot-off)\" opacity=\".55\"/><circle cx=\"250\" cy=\"95\" r=\"75\" fill=\"var(--accent)\" opacity=\".45\"/><text x=\"95\" y=\"95\" font-size=\"14\" text-anchor=\"middle\">사고 싶은</text><text x=\"95\" y=\"114\" font-size=\"14\" text-anchor=\"middle\">마음</text><text x=\"305\" y=\"95\" font-size=\"14\" text-anchor=\"middle\">살 수 있는</text><text x=\"305\" y=\"114\" font-size=\"14\" text-anchor=\"middle\">능력</text><text x=\"200\" y=\"100\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">유효수요</text><text x=\"200\" y=\"182\" font-size=\"12\" text-anchor=\"middle\">겹친 부분만 가격에 영향을 줍니다</text></svg></div>"},
+    {t:"alt",id:"alt1",html:"<b>다른 비유: 10만 원짜리 코스 식당</b><p style=\"margin:6px 0 0\">점심에 이 식당에서 먹고 싶은 사람이 100명 있습니다. 코스는 10만 원이라 지갑에 10만 원이 있는 5명만 주문할 수 있습니다. 이때 카드 한도가 올라서 20명이 주문할 수 있게 되면, 먹고 싶은 사람은 여전히 100명인데 <b>주문할 수 있는 사람</b>이 늘었습니다. 식당 사장님은 자리가 금방 차니 가격을 올릴 생각을 하겠죠. 다만 옆에 비슷한 식당이 새로 열리면 이야기가 달라집니다. 집도 같습니다.</p>"}]},
+  {title:"확인",mins:7,blocks:[
+    {t:"exceptions",title:"그런데 살 수 있는 사람이 늘면 집값이 꼭 오를까요?",intro:"꼭 그렇지는 않습니다. 원리가 통하는 조건과 통하지 않는 조건을 같이 알아야 쓸 수 있습니다. 카드를 눌러 열어보세요.",
+      items:[["공급이 같이 늘어난다","살 수 있는 사람이 늘어도 팔 집도 늘면 경쟁이 약해집니다.","통하는 조건: 새 집이 천천히 늘고 해당 지역에 대체재가 적을 때. 안 통하는 조건: 입주 물량이 한꺼번에 나올 때."],
+        ["파는 사람이 가격을 올리지 않는다","거래가 늘기만 하고 가격은 그대로일 수 있습니다.","통하는 조건: 파는 사람이 더 높은 가격을 부를 때. 안 통하는 조건: 매물이 많아 서로 경쟁할 때."],
+        ["사람들이 \"더 떨어질 것\"이라 기대한다","사고 싶은 마음 자체가 줄어 겹친 부분이 작아집니다.","통하는 조건: 최근 오른다는 분위기일 때. 안 통하는 조건: 하락 기대가 퍼져 있을 때."],
+        ["한도는 늘었는데 금리가 크게 오른다","같은 대출이라도 매달 갚을 돈이 커져 DSR 한도 안에서 빌릴 수 있는 금액이 줄어듭니다.","통하는 조건: 한도 완화가 금리 안정과 같이 올 때. 안 통하는 조건: 금리 급등이 한도 완화를 상쇄할 때."]],
+      foot:"금리와 규제가 겹칠 때의 효과는 뒤에서 더 깊게 다룹니다."},
+    {t:"mcq",id:"mcq1",q:"\"대출 규제가 풀려서 집을 사고 싶은 사람 수는 그대로인데, 살 수 있는 사람이 5명에서 20명이 됐다.\" 이때 유효수요가 늘었다고 하는 이유로 가장 알맞은 것은?",
+      opts:["집을 사고 싶은 사람 수가 늘어서","집값이 오르는 것이 확실해져서","살 수 있는 능력(빌릴 수 있는 돈 포함)을 가진 사람이 늘어서","집을 팔려는 사람이 줄어서"],answer:2,
+      explain:"사고 싶은 마음은 그대로이고 \"살 수 있는 능력\"이 바뀌었기 때문입니다.",hint:"점 100개 그림에서 색이 칠해진 사람이 늘어난 이유는 무엇이었나요? 힌트: 마음이 아니라 다른 쪽입니다."}]},
+  {title:"정리",mins:8,blocks:[
+    {t:"teachback",id:"tb1",title:"내 말로 설명해 보세요",prompt:"대출 한도가 늘었는데도 집값이 오르지 않을 수 있는 이유를 <b>두 가지 이상</b>, 앞에서 본 100명 그림과 연결해서 써 보세요. 정답을 외울 필요 없이 생각나는 대로 적어도 됩니다.",
+      core:"유효수요는 사고 싶은 마음과 살 수 있는 능력(자기 돈과 빌릴 수 있는 돈)을 모두 가진 수요다. 대출 규제 완화는 살 수 있는 사람 수를 늘려 유효수요를 키울 수 있다. 그래도 가격이 안 오를 수 있는 경로는 공급 증가, 파는 사람이 가격을 올리지 않는 행동, 하락 기대로 인한 구매 지연, 금리 상승으로 월 부담이 커져 빌릴 수 있는 금액이 줄어드는 경우다.",
+      keys:[["공급|입주|물량|매물","공급"],["매도|파는|호가","파는 사람의 행동"],["기대|심리|떨어질|관망","기대"],["금리|이자|월 부담|상환","금리와 월 부담"]]},
+    {t:"datacard",cardId:"kr-tx-volume",label:"월간 아파트 거래량(지역 선택)",title:"실제 시장에서는 어떻게 보일까요",html:"<p>오늘 배운 \"살 수 있는 사람의 수\"는 거래량과 가격에서 확인합니다. 둘 중 무엇이 먼저 움직이는지는 오늘 답을 알려주지 않고, 뒤에서 실제 통계로 확인합니다.</p>"},
+    {t:"widget",name:"loanCalc",id:"calc1"},
+    {t:"wrap",principles:["가격에 힘을 주는 건 사고 싶은 사람이 아니라 <b>살 수 있는 사람(유효수요)</b>입니다.","대출 규제는 \"살 수 있는 사람의 수\"를 바꾸는 장치입니다.","그래도 공급, 파는 사람의 행동, 기대, 금리에 따라 가격은 안 오를 수 있습니다."],
+      oneLine:"집값에 힘을 주는 건 <b>사고 싶은 사람</b>이 아니라 <b>살 수 있는 사람(유효수요)</b>입니다.",next:"2-1 금리"}]}
+  ]});
+
+;
+W.boot();
+</script>
+</body>
+</html>
