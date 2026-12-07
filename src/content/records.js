@@ -1,0 +1,78 @@
+"use strict";
+/* 기록 유형 = 스키마. 새 유형은 W.recordType()만 추가하면 목록·폼·AI 검토가 자동으로 붙는다.
+   필드: t = text | area | select | date | scale | list | evidence | link | kind
+   req:true 는 "완성" 판정에 필요한 항목. */
+(function(){
+var KIND={k:"kind",t:"kind",label:"무엇을 위한 기록인가",hint:"학습 사례는 연습용(예산과 무관), 실제 후보는 우리가 정말 검토 중인 곳입니다. 두 가지는 섞이지 않게 따로 보여줍니다."};
+W.recordType({id:"region",label:"지역 선택 이유",icon:"🗺",title:"name",
+  intro:"이 지역을 왜 보는지, 무엇이 맞으면 계속 보고 무엇이 틀리면 접을지 적습니다.",
+  fields:[KIND,
+   {k:"name",t:"text",label:"지역 (동네 이름)",req:true},
+   {k:"who",t:"area",label:"누가 이 지역을 사고 싶어 하나(수요의 정체)",hint:"직장인? 신혼부부? 학부모? 구체적일수록 좋습니다.",req:true},
+   {k:"why",t:"area",label:"왜 사람들이 모이나(일자리·교통·생활권)",req:true},
+   {k:"hyp",t:"area",label:"내 가설",hint:"예: 일자리 접근성이 좋아 수요가 유지될 것이다",req:true},
+   {k:"evi",t:"evidence",label:"근거 (가능하면 데이터 카드 연결)",req:true},
+   {k:"counter",t:"area",label:"반대 근거·불리한 점",req:true},
+   {k:"fals",t:"area",label:"무엇이 확인되면 틀렸다고 보나(반증 조건)",req:true},
+   {k:"verify",t:"area",label:"앞으로 확인할 것"},
+   {k:"conf",t:"scale",label:"지금 얼마나 확신하나"}],
+  critique:"지역 선택 이유"});
+W.recordType({id:"complex",label:"단지 선택 이유",icon:"🏢",title:"name",
+  intro:"같은 지역 안에서 왜 이 단지인지, 대안과 비교해 적습니다.",
+  fields:[KIND,
+   {k:"name",t:"text",label:"단지 이름",req:true},
+   {k:"region",t:"link",label:"어느 지역 기록과 이어지나",types:["region"]},
+   {k:"pos",t:"area",label:"이 지역 서열에서 어디쯤인가",req:true},
+   {k:"prod",t:"area",label:"상품성(연식·세대수·평형·구조·관리)",req:true},
+   {k:"liq",t:"area",label:"팔 때 잘 팔리나(환금성)",req:true},
+   {k:"rel",t:"area",label:"대안과 비교한 상대가격",hint:"비교 대상과 그 이유를 같이 적습니다.",req:true},
+   {k:"evi",t:"evidence",label:"근거 (가능하면 데이터 카드 연결)",req:true},
+   {k:"counter",t:"area",label:"반대 근거·불리한 점",req:true},
+   {k:"fals",t:"area",label:"무엇이 확인되면 접나(반증 조건)",req:true},
+   {k:"conf",t:"scale",label:"지금 얼마나 확신하나"}]});
+W.recordType({id:"visitplan",label:"임장 계획",icon:"🚶",title:"target",
+  intro:"가기 전에 확인할 가설과 질문을 정합니다. 가설 없이 가면 눈에 보이는 것만 보게 됩니다.",
+  fields:[KIND,
+   {k:"target",t:"text",label:"어디를 가나",req:true},
+   {k:"link",t:"link",label:"연결된 기록",types:["region","complex"]},
+   {k:"date",t:"date",label:"날짜"},
+   {k:"hyps",t:"list",label:"확인할 가설 (2~3개)",req:true},
+   {k:"checks",t:"list",label:"현장에서 볼 것(동선·시간대·소음·경사·상가 등)",req:true},
+   {k:"qs",t:"list",label:"중개사·주민에게 물을 것"}]});
+W.recordType({id:"visitreview",label:"임장 후 수정",icon:"📝",title:"target",
+  intro:"분석과 현장이 달랐던 점을 적고, 가설을 어떻게 고쳤는지 남깁니다.",
+  fields:[KIND,
+   {k:"target",t:"text",label:"어디를 다녀왔나",req:true},
+   {k:"plan",t:"link",label:"어느 임장 계획이었나",types:["visitplan"]},
+   {k:"seen",t:"area",label:"실제로 본 것(사실만)",req:true},
+   {k:"diff",t:"area",label:"분석과 달랐던 점",hint:"달랐던 게 없으면 왜 없었는지도 적습니다.",req:true},
+   {k:"fix",t:"area",label:"가설을 어떻게 고쳤나",req:true},
+   {k:"next",t:"area",label:"다음에 확인할 것"},
+   {k:"conf",t:"scale",label:"임장 후 확신"}]});
+W.recordType({id:"decision",label:"결정문",icon:"⚖️",title:"title",
+  intro:"선택, 이유, 가정, 틀릴 조건을 한 장에 적습니다. 나중에 맞았는지 확인하는 기준이 됩니다.",
+  fields:[KIND,
+   {k:"title",t:"text",label:"무엇을 결정하나",req:true},
+   {k:"choice",t:"area",label:"선택(한 문장)",req:true},
+   {k:"why",t:"list",label:"이유",req:true},
+   {k:"assume",t:"list",label:"이 선택이 맞으려면 참이어야 하는 가정",req:true},
+   {k:"counter",t:"area",label:"가장 강한 반대 논리",req:true},
+   {k:"fals",t:"list",label:"틀릴 조건(이게 보이면 접는다)",req:true},
+   {k:"verify",t:"list",label:"결정 전에 확인할 것"},
+   {k:"chan",t:"area",label:"찬의 의견"},
+   {k:"inseon",t:"area",label:"인선의 의견"},
+   {k:"agree",t:"area",label:"합의 내용 (의견이 다르면 어떻게 정했나)"},
+   {k:"conf",t:"scale",label:"지금 얼마나 확신하나"}]});
+W.recordType({id:"prediction",label:"월간 예측",icon:"🎯",title:"ind",
+  intro:"시장 지표를 보고 방향을 예측해 기록합니다. 한 달, 세 달 뒤에 맞춰 보며 판단력을 점검합니다.",
+  fields:[
+   {k:"ind",t:"text",label:"무엇을 예측하나(지표·지역)",req:true},
+   {k:"dir",t:"select",label:"방향",opts:["상승","보합","하락"],req:true},
+   {k:"why",t:"area",label:"이유",req:true},
+   {k:"fals",t:"area",label:"이 예측이 틀렸다고 판단할 조건"},
+   {k:"conf",t:"scale",label:"확신도",req:true},
+   {k:"at",t:"date",label:"언제 확인하나",req:true},
+   {k:"res",t:"select",label:"결과 (확인 시점에 기록)",opts:["","맞음","부분적으로 맞음","틀림"]},
+   {k:"err",t:"select",label:"틀렸다면 원인",opts:["","정보 부족","편향","전제 오류","운"]},
+   {k:"note",t:"area",label:"복기 메모"}]});
+})();
