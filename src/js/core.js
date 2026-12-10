@@ -108,12 +108,39 @@ var coachSvc=W.coach={
   _p:null,
   sample:function(){if(!coachSvc._p){coachSvc._p=(window.claude&&window.claude.use?race(window.claude.use("sample"),6000):Promise.resolve(null)).catch(function(){return null})}return coachSvc._p},
   PERSONA:"당신은 부동산을 거의 모르는 부부를 가르치는 코치입니다. 존댓말과 쉬운 말을 쓰고, 최신 정책·시장 수치는 지어내지 않으며 모르면 모른다고 합니다. 개인 재무 숫자는 받지 않았으므로 추측하지 않습니다. 칭찬보다 정확한 점검을 우선합니다.",
+  GM:"https://generativelanguage.googleapis.com/v1beta",
+  key:function(){return store.lsGet("woorijip1:gemini")||""},
+  setKey:function(k){store.lsSet("woorijip1:gemini",k||"");store.lsSet("woorijip1:gemini-model","")},
+  model:async function(key){
+    var m=store.lsGet("woorijip1:gemini-model");if(m)return m;
+    var r=await fetch(coachSvc.GM+"/models?pageSize=200",{headers:{"x-goog-api-key":key}});if(!r.ok)throw {code:"key"+r.status};
+    var ms=((await r.json()).models||[]).filter(function(x){return (x.supportedGenerationMethods||[]).indexOf("generateContent")>=0}).map(function(x){return x.name});
+    var fl=ms.filter(function(n){return /flash/.test(n)&&!/lite|preview|exp|image|tts|audio|live|thinking/.test(n)}).sort().reverse();
+    m=ms.indexOf("models/gemini-flash-latest")>=0?"models/gemini-flash-latest":(fl[0]||ms[0]);if(!m)throw {code:"nomodel"};
+    store.lsSet("woorijip1:gemini-model",m);return m},
+  gemini:async function(text){
+    var key=coachSvc.key();if(!key)return {ok:false,reason:"nokey"};
+    try{var m=await coachSvc.model(key);
+      var r=await fetch(coachSvc.GM+"/"+m+":generateContent",{method:"POST",headers:{"x-goog-api-key":key,"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:text}]}]})});
+      if(!r.ok){if(r.status===404)store.lsSet("woorijip1:gemini-model","");return {ok:false,reason:"http"+r.status}}
+      var j=await r.json(),ps=(((j.candidates||[])[0]||{}).content||{}).parts||[];
+      return {ok:true,text:ps.map(function(p){return p.text||""}).join("")}}
+    catch(e){return {ok:false,reason:(e&&e.code)||"network"}}},
   ask:async function(prompt){
-    var s=await coachSvc.sample();if(!s)return {ok:false,reason:"nosample"};
+    var s=await coachSvc.sample();if(!s)return coachSvc.gemini(coachSvc.PERSONA+"\n"+prompt);
     try{var r=await s(coachSvc.PERSONA+"\n"+prompt,{modelTier:"quick",cache:false});return {ok:true,text:(r&&r.text)||""}}
     catch(e){return {ok:false,reason:(e&&e.code)||"error"}}},
   json:function(t){try{var m=String(t).match(/\{[\s\S]*\}/);return m?JSON.parse(m[0]):null}catch(e){return null}}
 };
+
+/* ---------- 아이콘 (선 아이콘, 글자색을 따름) ---------- */
+(function(){function ic(d){return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'}
+W.ICONS={home:ic('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'),
+  learn:ic('<path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5z"/><path d="M4 20.5A2.5 2.5 0 006.5 23H20v-5"/>'),
+  records:ic('<path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>'),
+  market:ic('<path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M21 20H3"/>'),
+  judge:ic('<path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7a3.5 3.5 0 006 0z"/><path d="M19 7l-3 7a3.5 3.5 0 006 0z"/><path d="M8 21h8"/>'),
+  tools:ic('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/>')}})();
 
 /* ---------- 등록 함수 ---------- */
 W.feature=function(f){W.features.push(f);W.features.sort(function(a,b){return (a.order||9)-(b.order||9)})};
@@ -145,9 +172,9 @@ W.render=function(){
   try{f.render(main,ctx)}catch(e){console.error(e);main.append(h("div",{class:"note",text:"화면을 그리다 문제가 생겼습니다: "+e.message}))}
   document.body.classList.toggle("immersive",!!ctx.immersive);
   if(!ctx.immersive){
-    var in_=h("div",{class:"in"},h("div",{class:"sbrand"},h("span",{class:"logo","aria-hidden":"true",text:"⌂"}),h("span",{text:"우리집 학습실"})),h("div",{class:"swho",text:store.me+" 님"}));
+    var in_=h("div",{class:"in"},h("div",{class:"sbrand"},h("span",{class:"logo","aria-hidden":"true",html:W.ICONS.home}),h("span",{text:"우리집 학습실"})),h("div",{class:"swho",text:store.me+" 님"}));
     W.features.forEach(function(x){in_.append(h("button",{class:"tb","aria-current":x.id===f.id?"page":null,onclick:function(){W.go(x.id)}},
-      h("span",{class:"ic","aria-hidden":"true",text:x.icon||"•"}),h("span",{text:x.label})))});
+      h("span",{class:"ic","aria-hidden":"true",html:W.ICONS[x.id]||esc(x.icon||"•")}),h("span",{text:x.label})))});
     bar.append(h("div",{class:"tabbar"},in_))}
   window.scrollTo(0,0)};
 function whoView(){

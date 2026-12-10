@@ -119,6 +119,16 @@ function settings(root,ctx){
           a.href=URL.createObjectURL(blob);a.download="woorijip-"+store.me+"-"+W.today()+".json";document.body.append(a);a.click();a.remove();
           W.toast("파일로 저장했습니다.")}catch(e){W.toast("이 환경에서는 파일 저장이 안 됩니다. 위 복사 기능을 쓰세요.")}}},"파일로 저장"),
         h("button",{class:"btn ghost",onclick:function(){file.click()}},"파일에서 가져오기")),file));}
+  (function(){
+    var inp=h("input",{type:"password",id:"gkey",autocomplete:"off",placeholder:"AIza로 시작하는 키를 붙여 넣으세요"}),stat=h("p",{class:"muted",style:"margin:8px 0 0","aria-live":"polite",text:W.coach.key()?"키가 저장돼 있습니다.":"아직 키가 없습니다. 키가 없어도 레슨과 복습은 됩니다."});
+    root.append(h("div",{class:"card"},h("h3",{text:"AI 코치 연결"}),
+      h("p",{class:"muted",text:"구글 Gemini 키를 넣으면 '내 말로 설명'과 질문하기에 AI 코치가 답합니다. 키는 이 브라우저에만 저장되고, 질문을 보낼 때 구글로만 전송됩니다. 기기마다 한 번씩 넣어야 합니다."}),
+      h("div",{class:"fld"},h("label",{for:"gkey",text:"Gemini API 키"}),inp),
+      h("div",{class:"row"},
+        h("button",{class:"btn",onclick:async function(){var k=inp.value.trim();if(k)W.coach.setKey(k);if(!W.coach.key()){stat.textContent="키를 먼저 넣어 주세요.";return}
+          inp.value="";stat.textContent="연결을 시험하는 중...";var r=await W.coach.gemini("한국어로 한 문장만 답하세요: 연결이 되었나요?");
+          stat.textContent=r.ok?"연결됐습니다. 코치 답: "+r.text.trim().slice(0,80):"연결하지 못했습니다 ("+r.reason+"). 키를 다시 확인해 주세요."}},"저장하고 연결 시험"),
+        W.twoTap("키 지우기","한 번 더 누르면 지웁니다",function(){W.coach.setKey("");stat.textContent="키를 지웠습니다."})),stat))})();
   root.append(h("div",{class:"card"},h("h3",{text:"앱 정보"}),h("p",{class:"muted",style:"margin:0",text:"레슨 "+Object.keys(W.lessons).length+"개 제작됨 / 계획 "+W.CUR.length+"개 · 기록 유형 "+Object.keys(W.recordTypes).length+"개 · 메뉴 "+W.features.length+"개"})))}
 W.feature({id:"tools",label:"도구",icon:"🛠",order:5,render:tools});
 })();

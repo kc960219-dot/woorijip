@@ -76,4 +76,18 @@ W.widget("leverSort",function(b,ctx){
     if(n===b.cases.length&&b.cases.every(function(c,i){return st.v[i]===c[1]}))box.append(h("div",{class:"good",html:b.done}));
     else if(n===b.cases.length)box.append(h("div",{class:"note",text:"빨간 표시를 다시 눌러 골라 보세요."}))}
   paint();return box});
+/* 줄다리기: 사려는 힘과 팔려는 힘 */
+W.widget("tug",function(b,ctx){
+  var st=ctx.get(b.id)||{buy:5,sell:5},box=h("div",{class:"card"}),out=h("div",{"aria-live":"polite"}),bv=h("b"),sv=h("b");
+  function upd(){bv.textContent=st.buy+"명";sv.textContent=st.sell+"채";var d=st.buy-st.sell,t,c;
+    if(d>=3){t="<b>가격이 오르는 쪽으로 힘을 받습니다.</b> 집은 적고 사려는 사람이 많으니, 파는 사람은 값을 올려 부르고 급한 사람은 그 값을 받아들입니다.";c="good"}
+    else if(d<=-3){t="<b>가격이 내리는 쪽으로 힘을 받습니다.</b> 나온 집은 많고 사려는 사람이 적으니, 빨리 팔아야 하는 사람부터 값을 낮춥니다.";c="note"}
+    else{t="<b>힘이 비슷합니다.</b> 가격이 크게 움직일 이유가 적습니다. 거래는 각자의 사정에 따라 이뤄집니다.";c="card"}
+    var pos=Math.max(4,Math.min(96,50+d*5));
+    out.innerHTML="";out.append(h("div",{class:"tugbar","aria-hidden":"true"},h("span",{class:"tl",text:"내림"}),h("i",{style:"left:"+pos+"%"}),h("span",{class:"tr",text:"오름"})),h("div",{class:c,style:"margin:10px 0 0",html:t}));ctx.set(b.id,st)}
+  box.append(h("h2",{text:b.title}),h("p",{html:b.prompt}),
+    h("div",{class:"sl"},h("label",null,h("span",{text:"살 수 있고 사려는 사람"}),bv),h("input",{type:"range",min:1,max:10,step:1,value:st.buy,"aria-label":"사려는 사람 수",oninput:function(e){st.buy=+e.target.value;upd()}})),
+    h("div",{class:"sl"},h("label",null,h("span",{text:"팔려고 나온 집"}),sv),h("input",{type:"range",min:1,max:10,step:1,value:st.sell,"aria-label":"팔려고 나온 집 수",oninput:function(e){st.sell=+e.target.value;upd()}})),out,
+    h("p",{class:"muted",style:"margin:10px 0 0",text:"설명을 위한 단순한 그림입니다. 실제 시장의 숫자가 아닙니다."}));
+  upd();return box});
 })();
